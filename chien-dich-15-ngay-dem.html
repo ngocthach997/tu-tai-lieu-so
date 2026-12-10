@@ -131,14 +131,16 @@ h2 + .sub{margin:0 0 20px;color:var(--muted);font-size:14.5px}
 .hub .spokes line.on{stroke:var(--gold);stroke-width:2.5}
 
 .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:106px;height:106px;border-radius:50%;
-  background:var(--green);color:#fff;display:grid;place-content:center;text-align:center;padding:8px;z-index:2;
-  box-shadow:0 0 0 6px var(--green-soft)}
+  background:var(--green);color:#fff;display:grid;place-content:center;text-align:center;padding:9px;z-index:2;
+  overflow:hidden;box-shadow:0 0 0 6px var(--green-soft)}
 .core b{display:block;font-family:var(--serif);font-size:15px;line-height:1.2}
 .core span{display:block;font-size:10.5px;opacity:.82;margin-top:3px;line-height:1.3}
+.core.sm b{font-size:11.5px;line-height:1.18}
+.core.sm span{font-size:9px;margin-top:2px}
 .core .ring{position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--green);opacity:0;animation:halo 3s ease-out infinite}
 @keyframes halo{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.45);opacity:0}}
 
-.node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;
+.node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:9px;
   width:76px;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit;z-index:3;
   opacity:0;animation:nodeIn .45s cubic-bezier(.2,1.4,.4,1) forwards}
 .hub:not(.in) .node{animation-play-state:paused}
@@ -152,7 +154,7 @@ h2 + .sub{margin:0 0 20px;color:var(--muted);font-size:14.5px}
 .node.sel.key .bub{background:var(--gold);border-color:var(--gold);color:#fff;box-shadow:0 0 0 5px var(--gold-soft)}
 .node.sel em{color:var(--ink)}
 
-.detail{margin:14px auto 0;max-width:440px;background:var(--surface);border:1px solid var(--green);border-radius:14px;padding:18px 18px 16px;
+.detail{margin:14px auto 0;max-width:560px;background:var(--surface);border:1px solid var(--green);border-radius:14px;padding:18px 18px 16px;text-align:left;
   animation:slideIn .34s cubic-bezier(.2,.9,.3,1)}
 @keyframes slideIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
 .detail h3{margin:0 0 9px;font-size:18px;color:var(--green)}
@@ -160,6 +162,13 @@ h2 + .sub{margin:0 0 20px;color:var(--muted);font-size:14.5px}
 .detail.key h3{color:var(--gold)}
 .detail p{margin:0 0 9px;font-size:14.5px}
 .detail p:last-child{margin-bottom:0}
+.detail .sec-h{display:flex;align-items:center;gap:9px;margin:17px 0 10px;font:700 14px var(--sans);color:var(--ink)}
+.detail .sec-h::before{content:"";flex:0 0 18px;height:2px;border-radius:2px;background:var(--gold)}
+.detail .src{margin:14px 0 0;font-size:12.5px;color:var(--muted);border-left:2px solid var(--gold);padding-left:10px}
+.steps.mini li{padding:13px 14px 12px 46px;border-radius:11px}
+.steps.mini li::before{left:12px;top:12px;width:23px;height:23px;font-size:12px;border-radius:7px}
+.steps.mini li > b{font-size:14.5px}
+.steps.mini li > span{font-size:13.5px}
 .hint{text-align:center;font-size:13px;color:var(--muted);margin:14px 0 0}
 
 /* ---------- popup ---------- */
@@ -274,7 +283,7 @@ footer p{margin:0 0 9px}
 
 <section class="wrap">
   <h2 class="rv">5 loại giấy tờ cơ bản</h2>
-  <p class="sub rv">Chạm vào từng biểu tượng để xem đó là gì. Hai ô viền vàng chính là trọng tâm của Chiến dịch.</p>
+  <p class="sub rv">Chạm vào từng biểu tượng để xem <b>đó là gì</b> và <b>các bước làm trên VNeID</b>. Hai ô viền vàng là trọng tâm của Chiến dịch.</p>
 
   <div class="hub rv" id="hub">
     <svg class="spokes" id="spokes" aria-hidden="true"></svg>
@@ -295,7 +304,7 @@ footer p{margin:0 0 9px}
   <div class="nums">
     <div class="num rv"><div class="n" data-to="10">0</div><div class="l">nhóm phí, lệ phí được <b>miễn</b> (Phụ lục II)</div></div>
     <div class="num rv"><div class="n" data-to="3">0</div><div class="l">nhóm phí, lệ phí được <b>giảm</b> (Phụ lục III)</div></div>
-    <div class="num rv"><div class="n" data-to="100" data-suf="%">0</div><div class="l">lệ phí trước bạ <b>xe mô tô</b> được giảm</div></div>
+    <div class="num rv"><div class="n" data-to="100" data-suf="%">0</div><div class="l">lệ phí trước bạ <b>xe mô tô</b> nộp từ <b>lần thứ 2</b> trở đi</div></div>
   </div>
   <div class="grid rv" id="g-loi" style="margin-top:12px"></div>
 
@@ -308,25 +317,6 @@ footer p{margin:0 0 9px}
   </div>
 
   <p class="cite rv">Nghị quyết số 66.22/2026/NQ-CP ngày 09/7/2026 của Chính phủ về phát triển công dân số (Điều 5, Phụ lục I, II, III), đăng Công báo số 430 ngày 23/7/2026. Hiệu lực thi hành <b>từ 15/8/2026 đến ngày 28/02/2027</b>. Đối tượng: công dân Việt Nam có tài khoản định danh điện tử <b>mức độ 2</b>.</p>
-</section>
-
-<section class="wrap">
-  <h2 class="rv">Làm thế nào?</h2>
-  <p class="sub rv">Theo hướng dẫn của Cục Cảnh sát quản lý hành chính về trật tự xã hội (C06 – Bộ Công an) ngày 11/8/2026.</p>
-
-  <h3 class="step-h rv">A. Tích hợp tài khoản thanh toán</h3>
-  <ol class="steps">
-    <li class="rv"><b>Mở màn hình chức năng</b><span>Đăng nhập VNeID. Tại màn hình trang chủ tài khoản định danh điện tử mức 2, nhấn <b>“Ví giấy tờ”</b> → <b>“Tích hợp giấy tờ”</b> → <b>“Tạo mới yêu cầu”</b> → chọn loại thông tin <b>“Thông tin tài khoản”</b>.</span></li>
-    <li class="rv"><b>Nhập thông tin</b><span>Chọn <b>Nhà cung cấp</b>; nhập <b>số tài khoản / thẻ / ví</b>; tích vào ô <b>“Tôi xác nhận các thông tin ở trên là đúng”</b>.</span></li>
-    <li class="rv"><b>Gửi yêu cầu</b><span>Nhấn <b>“Gửi yêu cầu”</b>. Hệ thống gửi thông tin đi tra cứu; tra cứu thành công sẽ hiển thị kết quả phê duyệt trên ứng dụng VNeID.</span></li>
-  </ol>
-
-  <h3 class="step-h rv">B. Liên kết tài khoản hưởng an sinh xã hội</h3>
-  <ol class="steps">
-    <li class="rv"><b>Chọn tài khoản liên kết</b><span><b>Cách 1:</b> tại màn hình <b>“Tài khoản thanh toán”</b>, nhấn <b>“Chọn làm tài khoản hưởng an sinh xã hội”</b>.<br><b>Cách 2:</b> nhấn nút tùy chỉnh thông tin → <b>“Liên kết tài khoản hưởng an sinh xã hội”</b>.</span></li>
-    <li class="rv"><b>Xác thực</b><span>Xác thực bằng <b>passcode</b> hoặc <b>vân tay / khuôn mặt</b>, tùy cấu hình trên thiết bị của bạn. Tài khoản vừa chọn sẽ được đánh dấu là <b>“Tài khoản hưởng an sinh xã hội”</b>.</span></li>
-  </ol>
-  <p class="cite rv">Điều kiện: công dân Việt Nam có tài khoản định danh điện tử <b>mức độ 2 đang hoạt động</b>. Có thể liên kết tài khoản thanh toán, ví điện tử, thẻ ngân hàng hoặc tài khoản tiền di động.</p>
 </section>
 
 <section class="wrap">
@@ -456,15 +446,16 @@ const LOI = [
      "Danh mục còn có lệ phí cấp thẻ căn cước, lệ phí cấp hộ chiếu, phí lý lịch tư pháp, lệ phí cấp thẻ ABTC và một số khoản khác."],
   n:"Phụ lục II Nghị quyết 66.22/2026/NQ-CP."},
  {i:"car", gold:true, t:"Xe mô tô: giảm 100% lệ phí trước bạ",
-  b:["<b>Giảm 100%</b> mức thu lệ phí trước bạ đối với xe mô tô khi đăng ký quyền sở hữu.",
-     "Chỉ áp dụng <b>01 lần duy nhất trong 1 năm</b>, mức giảm <b>tối đa không quá 05 lần mức lương cơ sở</b> tại thời điểm kê khai lệ phí trước bạ."],
-  n:"Phụ lục III Nghị quyết 66.22/2026/NQ-CP."},
+  b:["<b>Giảm 100%</b> mức thu lệ phí trước bạ đối với <b>xe mô tô nộp lệ phí trước bạ từ lần thứ 2 trở đi</b> — tức là trường hợp <b>sang tên xe đã qua sử dụng</b>.",
+     "<b>Đọc kỹ chỗ này:</b> mua <b>xe mô tô mới</b> là nộp lệ phí trước bạ <b>lần đầu</b>, <b>không</b> thuộc diện được giảm theo chính sách này.",
+     "Chỉ áp dụng <b>01 lần duy nhất trong 1 năm</b> cho mỗi loại tài sản, mức giảm <b>tối đa không quá 05 lần mức lương cơ sở</b> tại thời điểm kê khai lệ phí trước bạ."],
+  n:"Phụ lục III Nghị quyết 66.22/2026/NQ-CP; Thông tư 117/2026/TT-BTC ngày 14/8/2026 của Bộ Tài chính."},
  {i:"car", t:"Ô tô giảm 50%, nhà đất giảm 10%",
-  b:["<b>Ô tô:</b> giảm 50% lệ phí trước bạ khi đăng ký quyền sở hữu.",
-     "<b>Nhà, đất:</b> giảm 10% lệ phí trước bạ đối với nhà, đất nhận chuyển nhượng khi đăng ký quyền sở hữu, quyền sử dụng.",
-     "Cả hai đều chỉ áp dụng <b>01 lần duy nhất trong 1 năm</b>, mức giảm tối đa không quá <b>05 lần mức lương cơ sở</b>.",
-     "Điều kiện: khai và nộp lệ phí trước bạ <b>bằng phương thức điện tử</b> theo hướng dẫn của cơ quan thuế."],
-  n:"Phụ lục III Nghị quyết 66.22/2026/NQ-CP."},
+  b:["<b>Ô tô chở người từ 09 chỗ ngồi trở xuống:</b> giảm 50% lệ phí trước bạ, cũng chỉ với trường hợp <b>nộp lệ phí trước bạ từ lần thứ 2 trở đi</b> (sang tên xe cũ). Xe mới nộp lần đầu <b>không</b> được giảm.",
+     "<b>Nhà, đất:</b> giảm 10% lệ phí trước bạ đối với nhà, đất <b>nhận chuyển nhượng</b> khi đăng ký quyền sở hữu, quyền sử dụng.",
+     "Mỗi loại tài sản chỉ áp dụng <b>01 lần duy nhất trong 1 năm</b>, mức giảm tối đa không quá <b>05 lần mức lương cơ sở</b>.",
+     "Điều kiện: khai và nộp hồ sơ lệ phí trước bạ <b>bằng phương thức điện tử</b>; bên chuyển nhượng phải tích hợp thêm <b>mã số thuế cá nhân</b> và thông tin <b>quyền sử dụng đất</b> (với nhà, đất) hoặc <b>đăng ký xe</b> (với xe)."],
+  n:"Phụ lục III Nghị quyết 66.22/2026/NQ-CP; Thông tư 117/2026/TT-BTC ngày 14/8/2026 của Bộ Tài chính."},
  {i:"shield", t:"Thẩm duyệt PCCC: giảm 50%",
   b:["Phí thẩm định phê duyệt thiết kế phòng cháy và chữa cháy (1.009896): mức thu thông thường tối thiểu 500.000 đồng/dự án, tối đa 150.000.000 đồng/dự án.",
      "<b>Giảm 50%</b> — tương đương tối thiểu 250.000 đồng/dự án, tối đa <b>75.000.000 đồng/dự án</b>.",
@@ -492,21 +483,57 @@ const LOI = [
 const GIAY = [
  {i:"doc", s:"Giấy<br>khai sinh", t:"Giấy khai sinh",
   b:["Bộ, ngành quản lý việc cấp: <b>Bộ Tư pháp</b> — lĩnh vực hộ tịch.",
-     "Xếp loại <b>“Cơ bản”</b> trong Phụ lục I, tức là một trong 05 loại bắt buộc phải tích hợp để được hưởng chính sách miễn, giảm phí."]},
+     "Xếp loại <b>“Cơ bản”</b> trong Phụ lục I, tức là một trong 05 loại phải tích hợp để được hưởng chính sách miễn, giảm phí.",
+     "Tích hợp rồi thì khi làm thủ tục, cơ quan nhà nước <b>không được yêu cầu bạn nộp hoặc xuất trình bản chính, bản sao</b> giấy khai sinh nữa."],
+  st:[["Mở mục tích hợp","Đăng nhập VNeID (tài khoản <b>mức 2</b>). Tại trang chủ nhấn <b>“Ví giấy tờ”</b> → <b>“Tích hợp giấy tờ”</b> → <b>“Tạo mới yêu cầu”</b>, rồi xác thực bằng <b>passcode</b> hoặc vân tay, khuôn mặt."],
+      ["Chọn loại thông tin","Trong danh sách <b>“Chọn loại thông tin”</b>, chọn mục tương ứng với <b>giấy khai sinh</b>. Điền thông tin <b>đúng y như trên bản giấy</b> — sai một chữ là hệ thống đối chiếu không khớp."],
+      ["Gửi yêu cầu","Tích ô xác nhận thông tin là đúng, nhấn <b>“Gửi yêu cầu”</b>. Hệ thống đối chiếu với dữ liệu hộ tịch; duyệt xong, giấy khai sinh hiện trong <b>Ví giấy tờ</b>."],
+      ["Hoặc chỉ cần xác nhận","Nếu dữ liệu đã được đẩy sẵn, VNeID sẽ báo <b>“Xác nhận tích hợp thông tin”</b>. Bạn mở thông báo, kiểm tra rồi chọn <b>“Thông tin chính xác, tích hợp Ví giấy tờ”</b> — không phải nhập lại gì cả."]],
+  src:"Đây là luồng thao tác chung của chức năng “Tích hợp giấy tờ” trên VNeID. <b>Nói thẳng:</b> hướng dẫn ngày 11/8/2026 của C06 chỉ nêu chi tiết cho tài khoản thanh toán và tài khoản an sinh xã hội; riêng giấy khai sinh <b>chưa có hướng dẫn từng bước chính thức</b>, nên tên mục có thể khác tùy phiên bản ứng dụng. Không thấy mục này hoặc bị báo lỗi thì ra điểm hỗ trợ của Chiến dịch hoặc Công an xã, phường. Căn cứ giá trị pháp lý: Nghị định 320 về không yêu cầu nộp giấy tờ đã tích hợp trên VNeID."},
+
  {i:"wallet", gold:true, s:"Tài khoản<br>thanh toán", t:"Thông tin Thẻ ngân hàng / Tài khoản thanh toán / Ví điện tử / Tài khoản Tiền di động",
-  b:["<b>Trọng tâm của Chiến dịch.</b> Bộ, ngành quản lý: <b>Ngân hàng Nhà nước Việt Nam</b> — lĩnh vực ngân hàng.",
-     "Đây là tên đầy đủ trong Phụ lục I: bạn có thể tích hợp <b>thẻ ngân hàng, tài khoản thanh toán, ví điện tử hoặc tài khoản tiền di động</b> — không nhất thiết phải là tài khoản ngân hàng.",
-     "Tại điểm hỗ trợ có nhân viên ngân hàng phối hợp <b>mở tài khoản cho người chưa có</b> và đủ điều kiện."]},
+  ht:"Tài khoản thanh toán / thẻ / ví điện tử",
+  b:["Tên đầy đủ trong Phụ lục I: <b>“Thông tin Thẻ ngân hàng / Tài khoản thanh toán / Ví điện tử / Tài khoản Tiền di động”</b>.",
+     "<b>Trọng tâm của Chiến dịch.</b> Bộ, ngành quản lý: <b>Ngân hàng Nhà nước Việt Nam</b> — lĩnh vực ngân hàng.",
+     "Nghĩa là bạn có thể tích hợp <b>thẻ ngân hàng, tài khoản thanh toán, ví điện tử hoặc tài khoản tiền di động</b> — không nhất thiết phải là tài khoản ngân hàng.",
+     "Tại điểm hỗ trợ có nhân viên ngân hàng phối hợp <b>mở tài khoản cho người chưa có</b> và đủ điều kiện."],
+  st:[["Mở màn hình chức năng","Đăng nhập VNeID. Tại màn hình trang chủ tài khoản định danh điện tử mức 2, nhấn <b>“Ví giấy tờ”</b> → <b>“Tích hợp giấy tờ”</b> → <b>“Tạo mới yêu cầu”</b> → chọn loại thông tin <b>“Thông tin tài khoản”</b>."],
+      ["Nhập thông tin","Chọn <b>Nhà cung cấp</b>; nhập <b>số tài khoản / thẻ / ví</b>; tích vào ô <b>“Tôi xác nhận các thông tin ở trên là đúng”</b>."],
+      ["Gửi yêu cầu","Nhấn <b>“Gửi yêu cầu”</b>. Hệ thống gửi thông tin đi tra cứu; tra cứu thành công sẽ hiển thị kết quả phê duyệt trên ứng dụng VNeID."]],
+  src:"Nguyên văn hướng dẫn ngày 11/8/2026 của Cục Cảnh sát quản lý hành chính về trật tự xã hội (C06 – Bộ Công an). Điều kiện: tài khoản định danh điện tử <b>mức độ 2 đang hoạt động</b>."},
+
  {i:"heart", gold:true, s:"Tài khoản<br>an sinh", t:"Thông tin Tài khoản an sinh xã hội",
   b:["<b>Trọng tâm của Chiến dịch.</b> Bộ, ngành quản lý: <b>Bộ Công an</b> — lĩnh vực an sinh xã hội.",
      "Chọn một tài khoản thanh toán đã tích hợp làm <b>tài khoản hưởng an sinh xã hội</b>, để nhận trợ cấp, tiền chính sách qua tài khoản.",
-     "Đổi sang tài khoản khác lúc nào cũng được: chọn tài khoản khác trong danh sách rồi làm lại thao tác liên kết."]},
+     "<b>Phải làm bước “tài khoản thanh toán” trước</b> thì mới có tài khoản để chọn ở đây.",
+     "Đổi sang tài khoản khác lúc nào cũng được: chọn tài khoản khác trong danh sách rồi làm lại thao tác liên kết."],
+  st:[["Chọn tài khoản liên kết","<b>Cách 1:</b> tại màn hình <b>“Tài khoản thanh toán”</b>, nhấn <b>“Chọn làm tài khoản hưởng an sinh xã hội”</b>.<br><b>Cách 2:</b> nhấn nút tùy chỉnh thông tin → <b>“Liên kết tài khoản hưởng an sinh xã hội”</b>."],
+      ["Xác thực","Xác thực bằng <b>passcode</b> hoặc <b>vân tay / khuôn mặt</b>, tùy cấu hình trên thiết bị của bạn. Tài khoản vừa chọn sẽ được đánh dấu là <b>“Tài khoản hưởng an sinh xã hội”</b>."]],
+  src:"Nguyên văn hướng dẫn ngày 11/8/2026 của Cục Cảnh sát quản lý hành chính về trật tự xã hội (C06 – Bộ Công an)."},
+
  {i:"phone", s:"Số thuê bao<br>di động", t:"Thông tin Số thuê bao di động",
   b:["Bộ, ngành quản lý: <b>Bộ Khoa học và Công nghệ</b> — lĩnh vực viễn thông, công nghệ.",
-     "Xếp loại <b>“Cơ bản”</b> trong Phụ lục I."]},
+     "Đây chính là việc <b>xác thực SIM chính chủ</b> theo Thông tư 08/2026/TT-BKHCN, hiệu lực từ 15/4/2026.",
+     "<b>Có thể bạn không phải làm gì:</b> số đã dùng để đăng ký VNeID mức 2, hoặc đăng ký bằng thẻ căn cước gắn chip, thì được miễn xác thực lại — trừ khi đổi sang thiết bị mới sau 15/6/2026.",
+     "Chức năng này còn cho bạn <b>tra ra mọi số đang đứng tên mình</b> ở tất cả nhà mạng, và <b>từ chối</b> số không phải của mình."],
+  st:[["Mở chức năng","Đăng nhập VNeID. Tại màn hình Trang chủ, khi có thông báo thì nhấn <b>“Truy cập chức năng”</b>."],
+      ["Xác thực","Xác thực bằng <b>passcode</b> hoặc <b>vân tay / khuôn mặt</b>, tùy cấu hình tài khoản trên thiết bị."],
+      ["Vào mục Số điện thoại","Nhấn <b>“Số điện thoại”</b>, màn hình hiện danh sách các yêu cầu tích hợp đang chờ. Nhấn vào từng yêu cầu để xem chi tiết."],
+      ["Xác nhận từng số","Kiểm tra thông tin rồi chọn <b>“Đang sử dụng số thuê bao”</b> nếu đúng là số của bạn, hoặc <b>“Không sử dụng số thuê bao”</b> nếu không phải. Xong nhấn <b>Quay lại</b>."],
+      ["Kiểm tra kết quả","Vào <b>“Ví giấy tờ”</b> → <b>“Số điện thoại”</b> để xem danh sách số đã tích hợp thành công."]],
+  src:"Nguyên văn hướng dẫn trên Cổng Thông tin điện tử Chính phủ (xaydungchinhsach.chinhphu.vn, 14/4/2026), theo Thông tư số 08/2026/TT-BKHCN ngày 31/3/2026 của Bộ Khoa học và Công nghệ. <b>Lưu ý:</b> số bị phản ánh sai chủ sẽ được nhà mạng liên hệ xác minh trong 05 ngày; không khắc phục thì khóa một chiều, rồi khóa hai chiều."},
+
  {i:"health", s:"Sổ sức khoẻ<br>điện tử", t:"Sổ sức khoẻ điện tử",
   b:["Bộ, ngành quản lý: <b>Bộ Y tế</b> — lĩnh vực khám bệnh, chữa bệnh.",
-     "Xếp loại <b>“Cơ bản”</b> trong Phụ lục I."]}
+     "Khi đi khám, bạn <b>xuất trình Sổ sức khoẻ điện tử VNeID thay cho sổ giấy</b>. Thông tin cá nhân, số định danh, thẻ BHYT, lịch sử khám chữa bệnh, phiếu hẹn khám lại, giấy chuyển tuyến trên VNeID <b>có giá trị như bản giấy</b>.",
+     "<b>Nên tích hợp thẻ BHYT trước</b> (nếu có) thì sổ mới đủ dữ liệu.",
+     "Người giám hộ, người nuôi dưỡng chính được quản lý sổ của trẻ em, người già, người khuyết tật không tự quản lý được."],
+  st:[["Chuẩn bị","Cài VNeID, tài khoản định danh điện tử đã xác thực <b>mức độ 2</b>, và đã <b>tích hợp thông tin thẻ BHYT</b> (nếu có)."],
+      ["Mở sổ","Đăng nhập VNeID, vào mục <b>“Hồ sơ sức khoẻ”</b> → <b>“Sổ sức khoẻ điện tử”</b>."],
+      ["Đồng ý điều khoản","Lần đầu dùng, đọc điều khoản và nhấn <b>“Đồng ý sử dụng ứng dụng Sổ sức khoẻ điện tử VNeID”</b>, rồi bổ sung các thông tin cá nhân còn thiếu."],
+      ["Cập nhật dữ liệu","Nhấn <b>“Cập nhật dữ liệu”</b> để đồng bộ lịch sử khám, chữa bệnh. Dữ liệu một đợt khám thường lên sổ sau khi cơ sở y tế liên thông kết quả, không hiện ngay lập tức."],
+      ["Giữ an toàn","<b>Đăng xuất</b> khỏi tài khoản VNeID trước khi đổi sang thiết bị khác."]],
+  src:"Nguyên văn hướng dẫn trên Cổng Thông tin điện tử Chính phủ theo <b>Quyết định 2733/QĐ-BYT</b> của Bộ Y tế hướng dẫn thí điểm Sổ sức khoẻ điện tử tích hợp trên VNeID. <b>Lưu ý:</b> đây là văn bản giai đoạn thí điểm (2024), giao diện ứng dụng có thể đã đổi; năm nào không hiện dữ liệu nghĩa là năm đó bạn không khám chữa bệnh bằng BHYT."}
 ];
 
 /* ---------------- lưới + popup ---------------- */
@@ -550,6 +577,7 @@ buildGrid(document.getElementById("g-loi"), LOI);
 const hub = document.getElementById("hub");
 const spokes = document.getElementById("spokes");
 const detail = document.getElementById("detail");
+const core = document.getElementById("core");
 const coreT = document.getElementById("core-t"), coreS = document.getElementById("core-s");
 const NODES = [];
 
@@ -559,9 +587,16 @@ GIAY.forEach((d,i) => {
   const R = 37;
   const x = 50 + R*Math.cos(a), y = 50 + R*Math.sin(a);
 
+  // nét nối chỉ chạy tới mép vòng tròn biểu tượng, không cắt ngang chữ bên dưới
+  const BUB_UP = 4.8;   // tâm biểu tượng nằm cao hơn tâm nút (nút gồm biểu tượng + nhãn)
+  const BUB_R  = 7.6;   // bán kính vòng tròn biểu tượng, tính theo % cạnh ô
+  const bx = x, by = y - BUB_UP;
+  const dx = bx - 50, dy = by - 50, L = Math.hypot(dx, dy) || 1;
+  const k = Math.max(0, (L - BUB_R)) / L;
+
   const line = document.createElementNS("http://www.w3.org/2000/svg","line");
   line.setAttribute("x1","50%"); line.setAttribute("y1","50%");
-  line.setAttribute("x2", x+"%"); line.setAttribute("y2", y+"%");
+  line.setAttribute("x2", (50 + dx*k)+"%"); line.setAttribute("y2", (50 + dy*k)+"%");
   line.style.setProperty("--i", i);
   spokes.appendChild(line);
 
@@ -587,7 +622,8 @@ function pick(i){
   if(i === picked){           // chạm lại để đóng
     picked = -1;
     NODES.forEach(n => { n.el.classList.remove("sel"); n.line.classList.remove("on"); });
-    coreT.textContent = "VNeID";
+    core.classList.remove("sm");
+    coreT.innerHTML = "VNeID<br>mức 2";
     coreS.textContent = "Chạm biểu tượng quanh đây";
     detail.innerHTML = "";
     return;
@@ -599,9 +635,24 @@ function pick(i){
   });
   picked = i;
   coreT.innerHTML = d.s;
+  core.classList.toggle("sm", d.s.replace(/<br>/g," ").length > 13);
   coreS.textContent = d.gold ? "Trọng tâm Chiến dịch" : "Tích hợp trên VNeID";
-  detail.innerHTML = '<div class="detail'+(d.gold ? " key" : "")+'"><h3>'+d.t+'</h3>'
-    + d.b.map(p => "<p>"+p+"</p>").join("") + '</div>';
+  let h = '<div class="detail'+(d.gold ? " key" : "")+'"><h3>'+(d.ht || d.t)+'</h3>'
+        + d.b.map(p => "<p>"+p+"</p>").join("");
+  if(d.st && d.st.length){
+    h += '<div class="sec-h">Các bước làm trên VNeID</div><ol class="steps mini">'
+       + d.st.map(x => '<li><b>'+x[0]+'</b><span>'+x[1]+'</span></li>').join("")
+       + '</ol>';
+  }
+  if(d.src) h += '<p class="src">Nguồn: '+d.src+'</p>';
+  detail.innerHTML = h + '</div>';
+  // man hinh hep: dua phan chi tiet vao tam nhin
+  if(window.matchMedia("(max-width: 640px)").matches){
+    requestAnimationFrame(() => detail.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "start"
+    }));
+  }
 }
 
 /* ---------------- tabs ---------------- */
