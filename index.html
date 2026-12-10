@@ -42,6 +42,12 @@ h1{font-family:var(--serif);font-weight:700;font-size:clamp(28px,7vw,38px);line-
 
 button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
+/* Quick links */
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.quick a{display:inline-flex;align-items:center;gap:7px;font:600 13.5px var(--sans);text-decoration:none;color:var(--green);background:var(--green-soft);border:1px solid var(--rule);border-radius:999px;padding:7px 14px;transition:border-color .2s}
+.quick a:hover{border-color:var(--green)}
+.quick a::after{content:"→";font-weight:400;opacity:.65}
+
 /* Library */
 .tools{padding:12px 0 4px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
 .search{width:100%;font:16px var(--sans);padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--surface);color:var(--ink)}
@@ -92,6 +98,10 @@ a.btn{text-decoration:none;display:inline-block}
 <header class="top wrap">
   <h1>Tủ tài liệu số</h1>
   <p class="lede">Tra cứu luật, nghị quyết, nghị định, thông tư, quyết định, đề án, chỉ thị và văn bản chỉ đạo của Công an tỉnh về khoa học, công nghệ, đổi mới sáng tạo, chuyển đổi số, Đề án 06 và lý lịch tư pháp.</p>
+  <nav class="quick" aria-label="Trang tuyên truyền">
+    <a href="chien-dich-15-ngay-dem.html">Chiến dịch “15 ngày, đêm” – VNeID</a>
+    <a href="ly-lich-tu-phap.html">Hỏi đáp lý lịch tư pháp</a>
+  </nav>
 </header>
 
 <main>
