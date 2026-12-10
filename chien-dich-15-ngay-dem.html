@@ -111,6 +111,57 @@ h2 + .sub{margin:0 0 20px;color:var(--muted);font-size:14.5px}
 .tile.gold .ic{background:var(--gold-soft);color:var(--gold)}
 .tile.gold{border-color:var(--gold)}
 
+/* ---------- căn cứ, các bước ---------- */
+.cite{display:block;font-size:12.5px;color:var(--muted);border-left:2px solid var(--gold);padding-left:10px;margin:14px 0 0}
+.step-h{font-size:16.5px;margin:22px 0 10px;color:var(--ink)}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:15px 16px 14px 52px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:14px;width:26px;height:26px;border-radius:8px;
+  background:var(--green);color:var(--paper);font:700 13px var(--sans);display:grid;place-items:center}
+.steps li > b{display:block;font-size:15px;margin-bottom:4px;color:var(--green)}
+.steps li > span{display:block;font-size:14px}
+.steps li span b{color:var(--ink)}
+
+/* ---------- sơ đồ tỏa tròn ---------- */
+.hub{position:relative;width:100%;max-width:360px;margin:0 auto;aspect-ratio:1/1}
+.hub .spokes{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hub .spokes line{stroke:var(--rule);stroke-width:1.5;stroke-dasharray:var(--len,200);stroke-dashoffset:var(--len,200)}
+.hub.in .spokes line{animation:draw .9s cubic-bezier(.4,0,.2,1) forwards;animation-delay:calc(var(--i)*60ms + 200ms)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hub .spokes line.on{stroke:var(--gold);stroke-width:2.5}
+
+.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:106px;height:106px;border-radius:50%;
+  background:var(--green);color:#fff;display:grid;place-content:center;text-align:center;padding:8px;z-index:2;
+  box-shadow:0 0 0 6px var(--green-soft)}
+.core b{display:block;font-family:var(--serif);font-size:15px;line-height:1.2}
+.core span{display:block;font-size:10.5px;opacity:.82;margin-top:3px;line-height:1.3}
+.core .ring{position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--green);opacity:0;animation:halo 3s ease-out infinite}
+@keyframes halo{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.45);opacity:0}}
+
+.node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;
+  width:76px;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit;z-index:3;
+  opacity:0;animation:nodeIn .45s cubic-bezier(.2,1.4,.4,1) forwards}
+.hub:not(.in) .node{animation-play-state:paused}
+@keyframes nodeIn{from{opacity:0;transform:translate(-50%,-50%) scale(.4)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.node .bub{width:50px;height:50px;border-radius:50%;background:var(--surface);border:1.5px solid var(--rule);color:var(--green);
+  display:grid;place-items:center;transition:transform .22s cubic-bezier(.2,.7,.3,1),border-color .22s,background .22s,box-shadow .22s}
+.node em{font-style:normal;font-size:10.5px;font-weight:600;line-height:1.2;text-align:center;color:var(--muted);transition:color .22s}
+.node:hover .bub,.node:focus-visible .bub{transform:scale(1.12);border-color:var(--green)}
+.node.key .bub{border-color:var(--gold);background:var(--gold-soft);color:var(--gold)}
+.node.sel .bub{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 0 0 5px var(--green-soft);transform:scale(1.14)}
+.node.sel.key .bub{background:var(--gold);border-color:var(--gold);color:#fff;box-shadow:0 0 0 5px var(--gold-soft)}
+.node.sel em{color:var(--ink)}
+
+.detail{margin:14px auto 0;max-width:440px;background:var(--surface);border:1px solid var(--green);border-radius:14px;padding:18px 18px 16px;
+  animation:slideIn .34s cubic-bezier(.2,.9,.3,1)}
+@keyframes slideIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.detail h3{margin:0 0 9px;font-size:18px;color:var(--green)}
+.detail.key{border-color:var(--gold)}
+.detail.key h3{color:var(--gold)}
+.detail p{margin:0 0 9px;font-size:14.5px}
+.detail p:last-child{margin-bottom:0}
+.hint{text-align:center;font-size:13px;color:var(--muted);margin:14px 0 0}
+
 /* ---------- popup ---------- */
 .pop{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:18px}
 .pop.open{display:flex}
@@ -222,16 +273,59 @@ footer p{margin:0 0 9px}
 </section>
 
 <section class="wrap">
-  <h2 class="rv">Tích hợp rồi được gì?</h2>
-  <p class="sub rv">Chạm vào từng ô để xem chi tiết.</p>
-  <div class="grid" id="g-loi"></div>
+  <h2 class="rv">5 loại giấy tờ cơ bản</h2>
+  <p class="sub rv">Chạm vào từng biểu tượng để xem đó là gì. Hai ô viền vàng chính là trọng tâm của Chiến dịch.</p>
+
+  <div class="hub rv" id="hub">
+    <svg class="spokes" id="spokes" aria-hidden="true"></svg>
+    <div class="core" id="core">
+      <span class="ring" aria-hidden="true"></span>
+      <b id="core-t">VNeID<br>mức 2</b>
+      <span id="core-s">Chạm biểu tượng quanh đây</span>
+    </div>
+  </div>
+  <div id="detail"></div>
+
+  <p class="cite rv" style="margin-top:18px">Phụ lục I Nghị quyết 66.22/2026/NQ-CP của Chính phủ về phát triển công dân số, ứng dụng định danh quốc gia VNeID.</p>
 </section>
 
 <section class="wrap">
-  <h2 class="rv">Nên tích hợp giấy tờ gì?</h2>
-  <p class="sub rv">Chạm vào từng ô để xem dùng để làm gì.</p>
-  <div class="grid" id="g-giay"></div>
-  <p class="sub rv" style="margin-top:14px">Danh mục giấy tờ tích hợp được mở rộng dần theo từng phiên bản ứng dụng. Mục nào chưa thấy trên máy bạn, hỏi cán bộ tại điểm hỗ trợ.</p>
+  <h2 class="rv">Đủ 5 loại thì được gì?</h2>
+  <p class="sub rv">Được miễn, giảm phí, lệ phí khi làm thủ tục hành chính trên môi trường số.</p>
+  <div class="nums">
+    <div class="num rv"><div class="n" data-to="34">0</div><div class="l">thủ tục được <b>miễn 100% phí</b></div></div>
+    <div class="num rv"><div class="n" data-to="8">0</div><div class="l">giao dịch được <b>giảm 10–50%</b></div></div>
+    <div class="num rv"><div class="n" data-to="42">0</div><div class="l">tổng số thủ tục được ưu đãi</div></div>
+  </div>
+  <div class="grid rv" id="g-loi" style="margin-top:12px"></div>
+
+  <div class="warn rv" style="margin-top:16px;text-align:left">
+    <h3>Đừng hiểu nhầm</h3>
+    <p>Không phải cứ có VNeID mức 2 và tích hợp đủ 5 nhóm thông tin là <b>mặc nhiên</b> được miễn, giảm phí mọi thủ tục.</p>
+    <p>Với từng thủ tục, bạn có thể phải tích hợp thêm <b>giấy tờ chuyên ngành</b> tương ứng: đổi giấy phép lái xe thì cần tích hợp giấy phép lái xe; việc liên quan đất đai có thể cần giấy chứng nhận quyền sử dụng đất; cấp hộ chiếu cần tích hợp thông tin hộ chiếu và làm dịch vụ công trực tuyến toàn trình.</p>
+    <p>Mức ưu đãi bạn được hưởng <b>hiển thị ngay trên ứng dụng</b> gắn với tài khoản định danh điện tử của bạn.</p>
+  </div>
+
+  <p class="cite rv">Nghị quyết 66.22/2026/NQ-CP, Phụ lục I, II, III. Chính sách áp dụng từ 15/8/2026 đến hết 28/2/2027.</p>
+</section>
+
+<section class="wrap">
+  <h2 class="rv">Làm thế nào?</h2>
+  <p class="sub rv">Theo hướng dẫn của Cục Cảnh sát quản lý hành chính về trật tự xã hội (C06 – Bộ Công an) ngày 11/8/2026.</p>
+
+  <h3 class="step-h rv">A. Tích hợp tài khoản thanh toán</h3>
+  <ol class="steps">
+    <li class="rv"><b>Mở màn hình chức năng</b><span>Đăng nhập VNeID. Tại màn hình trang chủ tài khoản định danh điện tử mức 2, nhấn <b>“Ví giấy tờ”</b> → <b>“Tích hợp giấy tờ”</b> → <b>“Tạo mới yêu cầu”</b> → chọn loại thông tin <b>“Thông tin tài khoản”</b>.</span></li>
+    <li class="rv"><b>Nhập thông tin</b><span>Chọn <b>Nhà cung cấp</b>; nhập <b>số tài khoản / thẻ / ví</b>; tích vào ô <b>“Tôi xác nhận các thông tin ở trên là đúng”</b>.</span></li>
+    <li class="rv"><b>Gửi yêu cầu</b><span>Nhấn <b>“Gửi yêu cầu”</b>. Hệ thống gửi thông tin đi tra cứu; tra cứu thành công sẽ hiển thị kết quả phê duyệt trên ứng dụng VNeID.</span></li>
+  </ol>
+
+  <h3 class="step-h rv">B. Liên kết tài khoản hưởng an sinh xã hội</h3>
+  <ol class="steps">
+    <li class="rv"><b>Chọn tài khoản liên kết</b><span><b>Cách 1:</b> tại màn hình <b>“Tài khoản thanh toán”</b>, nhấn <b>“Chọn làm tài khoản hưởng an sinh xã hội”</b>.<br><b>Cách 2:</b> nhấn nút tùy chỉnh thông tin → <b>“Liên kết tài khoản hưởng an sinh xã hội”</b>.</span></li>
+    <li class="rv"><b>Xác thực</b><span>Xác thực bằng <b>passcode</b> hoặc <b>vân tay / khuôn mặt</b>, tùy cấu hình trên thiết bị của bạn. Tài khoản vừa chọn sẽ được đánh dấu là <b>“Tài khoản hưởng an sinh xã hội”</b>.</span></li>
+  </ol>
+  <p class="cite rv">Điều kiện: công dân Việt Nam có tài khoản định danh điện tử <b>mức độ 2 đang hoạt động</b>. Có thể liên kết tài khoản thanh toán, ví điện tử, thẻ ngân hàng hoặc tài khoản tiền di động.</p>
 </section>
 
 <section class="wrap">
@@ -329,7 +423,8 @@ footer p{margin:0 0 9px}
 
 <footer class="wrap">
   <p><b>Căn cứ:</b> Công văn 14375/CAT-PX03 ngày 27/11/2026 của Công an tỉnh Gia Lai về phát huy vai trò xung kích của đoàn viên, hội viên trong triển khai Chiến dịch “15 ngày, đêm” hỗ trợ Nhân dân tích hợp giấy tờ, tài khoản trên ứng dụng VNeID; Kế hoạch 422/KH-UBND ngày 26/10/2026 của UBND tỉnh; Công văn 9702/C06-TTDLDC ngày 30/10/2026 của Cục C06; Công văn 13329/CAT-PC06 ngày 05/11/2026 của Giám đốc Công an tỉnh.</p>
-  <p>Phần lợi ích và danh mục giấy tờ tích hợp là nội dung phổ biến, hướng dẫn sử dụng ứng dụng; danh mục thay đổi theo từng phiên bản VNeID. Khi trích dẫn trong văn bản chính thức, đối chiếu với văn bản gốc và hướng dẫn hiện hành.</p>
+  <p><b>Nguồn phần 5 loại giấy tờ, ưu đãi phí và các bước thao tác:</b> Nghị quyết 66.22/2026/NQ-CP của Chính phủ về phát triển công dân số, ứng dụng định danh quốc gia VNeID (Phụ lục I, II, III); hướng dẫn của Cục Cảnh sát quản lý hành chính về trật tự xã hội (C06 – Bộ Công an) ngày 11/8/2026, đăng trên Báo Nhân Dân và Báo Đại biểu Nhân dân.</p>
+  <p>Giao diện ứng dụng VNeID có thể thay đổi theo phiên bản. Khi trích dẫn trong văn bản chính thức, đối chiếu với văn bản gốc và hướng dẫn hiện hành.</p>
   <p><a href="index.html">← Tủ tài liệu số</a> · <a href="ly-lich-tu-phap.html">Hỏi đáp lý lịch tư pháp →</a></p>
 </footer>
 
@@ -348,59 +443,49 @@ const IC = {
   home:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M3 10l9-6 9 6v10a1 1 0 01-1 1H4a1 1 0 01-1-1V10z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
   globe:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18-2.5-2.6-2.5-15.4 0-18z" stroke="currentColor" stroke-width="1.8"/></svg>',
   scale:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 4v16M7 20h10M5 8h14l-3 6H8L5 8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  health:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><rect x="4.5" y="3" width="15" height="18" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 9v6M9 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  phone:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
   clock:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5.2l3.2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
 };
 
 const LOI = [
- {i:"heart", gold:true, t:"Nhận tiền an sinh không dùng tiền mặt",
-  b:["Liên kết tài khoản hưởng an sinh xã hội trên VNeID giúp tiền trợ cấp, chính sách về <b>thẳng tài khoản của bạn</b>.",
-     "Không phải xếp hàng chờ nhận tiền mặt, <b>không qua trung gian</b>, hạn chế nhầm lẫn và thất thoát."]},
- {i:"wallet", gold:true, t:"Thanh toán phí ngay trên điện thoại",
-  b:["Tích hợp tài khoản thanh toán để <b>nộp phí, lệ phí dịch vụ công trực tuyến</b> ngay trên ứng dụng, không phải ra quầy."]},
- {i:"bolt", t:"Làm thủ tục nhanh hơn hẳn",
-  b:["Tờ khai trực tuyến <b>tự động điền</b> thông tin từ Cơ sở dữ liệu quốc gia về dân cư.",
-     "Giấy tờ đã có trên hệ thống thì <b>không phải nộp lại</b>."]},
- {i:"bag", t:"Không phải mang theo giấy tờ",
-  b:["Theo quy định hiện hành, thông tin, giấy tờ đã tích hợp trên VNeID được <b>sử dụng thay cho việc xuất trình bản giấy</b> trong các thủ tục, giao dịch có yêu cầu.",
-     "Đỡ nguy cơ <b>mất, rách, hỏng, bỏ quên</b> giấy tờ."]},
- {i:"cross", t:"Khám chữa bệnh gọn hơn",
-  b:["Dùng thông tin thẻ bảo hiểm y tế trên VNeID khi đăng ký khám chữa bệnh, <b>không cần mang thẻ giấy</b>."]},
- {i:"car", t:"Xuất trình giấy tờ xe nhanh",
-  b:["Giấy phép lái xe và đăng ký xe đã tích hợp có thể xuất trình trên VNeID khi lực lượng chức năng kiểm tra."]},
- {i:"shield", t:"An toàn hơn giấy tờ giấy",
-  b:["Thông tin được xác thực từ cơ sở dữ liệu của cơ quan nhà nước, <b>khó bị làm giả</b> hơn bản giấy.",
-     "Ứng dụng được bảo vệ bằng mật khẩu, sinh trắc học trên chính điện thoại của bạn."]},
- {i:"scale", t:"Tra cứu lý lịch tư pháp",
-  b:["Thông tin lý lịch tư pháp hiển thị trên VNeID gồm <b>tình trạng án tích</b>, tình trạng bị cấm đảm nhiệm chức vụ và thời gian cập nhật.",
-     "Thông tin này <b>có giá trị như Phiếu lý lịch tư pháp</b>, và xem trên VNeID <b>không mất phí</b>.",
-     "Thấy sai sót, bạn có quyền đề nghị chỉnh sửa; cơ quan cấp Phiếu sẽ xác minh."],
-  n:"Luật Lý lịch tư pháp sửa đổi bởi Luật 107/2025/QH15; Thông tư 101/2026/TT-BCA."},
- {i:"clock", t:"Làm một lần, dùng lâu dài",
-  b:["Tích hợp một lần, các lần làm thủ tục sau đều dùng lại được, <b>không phải khai lại từ đầu</b>.",
-     "Chiến dịch có cán bộ hướng dẫn trực tiếp — làm ngay lúc này là <b>nhanh và dễ nhất</b>."]}
+ {i:"bolt", gold:true, t:"34 thủ tục miễn 100% phí",
+  b:["Gồm các thủ tục thiết yếu, tần suất giao dịch cao: <b>đăng ký xe, đổi giấy phép lái xe, cấp hộ chiếu, đăng ký khai sinh, đăng ký kết hôn, xác nhận tình trạng hôn nhân</b> và một số thủ tục khác.",
+     "Mức phí trước khi áp dụng ưu đãi của các thủ tục này <b>có thể lên tới 200.000 đồng</b>."],
+  n:"Nghị quyết 66.22/2026/NQ-CP."},
+ {i:"wallet", gold:true, t:"8 giao dịch giảm 10–50%",
+  b:["Áp dụng với các giao dịch giá trị lớn: phí liên quan <b>nhà đất, xe máy, ô tô</b> và một số thủ tục khác.",
+     "Riêng <b>phí thẩm duyệt thiết kế về phòng cháy và chữa cháy</b> có mức thu tới 150 triệu đồng — nếu được giảm 50% thì số tiền giảm có thể tới <b>75 triệu đồng</b>."],
+  n:"Nghị quyết 66.22/2026/NQ-CP."},
+ {i:"heart", t:"Nhóm ưu tiên hưởng mức cao nhất",
+  b:["<b>Người cao tuổi, người khuyết tật, đồng bào dân tộc thiểu số</b> và các đối tượng đang được hưởng chính sách ưu đãi khác theo pháp luật được áp dụng <b>mức ưu đãi cao nhất</b>."],
+  n:"Nghị quyết 66.22/2026/NQ-CP."},
+ {i:"clock", t:"Hạn chót 28/2/2027",
+  b:["Chính sách miễn, giảm phí, lệ phí có hiệu lực <b>từ 15/8/2026 đến hết ngày 28/2/2027</b>.",
+     "Tích hợp sớm thì sớm được hưởng, và Chiến dịch này đang có cán bộ hướng dẫn trực tiếp, miễn phí."],
+  n:"Nghị quyết 66.22/2026/NQ-CP."},
+ {i:"shield", t:"Không bị ép lên môi trường số",
+  b:["Việc áp dụng chính sách khuyến khích <b>không làm hạn chế quyền của công dân</b> trong việc lựa chọn phương thức tiếp cận và thực hiện thủ tục hành chính, dịch vụ công theo quy định."],
+  n:"Nghị quyết 66.22/2026/NQ-CP."},
+ {i:"id", t:"Mức ưu đãi hiện trên ứng dụng",
+  b:["Mức độ được hưởng chính sách của từng người <b>hiển thị trên ứng dụng định danh quốc gia</b>, gắn với tài khoản định danh điện tử.",
+     "Thông tin này được chia sẻ với <b>Cổng Dịch vụ công quốc gia</b> và các hệ thống giải quyết thủ tục hành chính để làm căn cứ áp dụng ưu đãi."],
+  n:"Nghị quyết 66.22/2026/NQ-CP."}
 ];
 
 const GIAY = [
- {i:"wallet", gold:true, t:"Tài khoản thanh toán",
-  b:["<b>Trọng tâm của Chiến dịch.</b> Gắn tài khoản ngân hàng vào VNeID để thanh toán phí, lệ phí dịch vụ công trực tuyến.",
+ {i:"doc", s:"Giấy<br>khai sinh", t:"Giấy khai sinh",
+  b:["Một trong 5 loại thông tin, giấy tờ cơ bản phải tích hợp trên VNeID theo Phụ lục I."]},
+ {i:"wallet", gold:true, s:"Tài khoản<br>thanh toán", t:"Thông tin tài khoản thanh toán",
+  b:["<b>Trọng tâm của Chiến dịch.</b> Liên kết tài khoản thanh toán, ví điện tử, thẻ ngân hàng hoặc tài khoản tiền di động để hỗ trợ <b>thanh toán dịch vụ công</b>, chi trả an sinh xã hội và các giao dịch thanh toán hợp pháp khác.",
      "Tại điểm hỗ trợ có nhân viên ngân hàng phối hợp <b>mở tài khoản cho người chưa có</b> và đủ điều kiện."]},
- {i:"heart", gold:true, t:"Tài khoản an sinh xã hội",
-  b:["<b>Trọng tâm của Chiến dịch.</b> Liên kết để nhận trợ cấp, tiền chính sách qua tài khoản, không dùng tiền mặt."]},
- {i:"cross", t:"Thẻ bảo hiểm y tế",
-  b:["Dùng khi đăng ký khám chữa bệnh thay cho thẻ giấy."]},
- {i:"id", t:"Giấy phép lái xe",
-  b:["Xuất trình khi tham gia giao thông, khi có yêu cầu kiểm tra."]},
- {i:"car", t:"Đăng ký xe",
-  b:["Giấy chứng nhận đăng ký xe của bạn, xuất trình ngay trên ứng dụng."]},
- {i:"doc", t:"Thông tin bảo hiểm xã hội",
-  b:["Theo dõi quá trình đóng, hưởng bảo hiểm xã hội."]},
- {i:"home", t:"Thông tin cư trú",
-  b:["Thông tin thường trú, tạm trú được khai thác từ Cơ sở dữ liệu quốc gia về dân cư.",
-     "Nếu thông tin cư trú <b>bị sai</b>, đến <b>Công an xã, phường nơi đăng ký thường trú</b> để đề nghị điều chỉnh."]},
- {i:"globe", t:"Hộ chiếu",
-  b:["Tích hợp thông tin hộ chiếu để tra cứu, sử dụng khi có yêu cầu."]},
- {i:"doc", t:"Người phụ thuộc, thành viên gia đình",
-  b:["Thông tin người phụ thuộc, thẻ bảo hiểm y tế của con để làm thủ tục thay cho con, người được giám hộ."]}
+ {i:"heart", gold:true, s:"Tài khoản<br>an sinh", t:"Thông tin tài khoản an sinh xã hội",
+  b:["<b>Trọng tâm của Chiến dịch.</b> Chọn một tài khoản thanh toán đã tích hợp làm <b>tài khoản hưởng an sinh xã hội</b>, để nhận trợ cấp, tiền chính sách qua tài khoản.",
+     "Đổi sang tài khoản khác lúc nào cũng được: chọn tài khoản khác trong danh sách rồi làm lại thao tác liên kết."]},
+ {i:"phone", s:"Thuê bao<br>di động", t:"Thông tin thuê bao di động",
+  b:["Một trong 5 loại thông tin, giấy tờ cơ bản phải tích hợp trên VNeID theo Phụ lục I."]},
+ {i:"health", s:"Sổ sức khỏe<br>điện tử", t:"Sổ sức khỏe điện tử",
+  b:["Một trong 5 loại thông tin, giấy tờ cơ bản phải tích hợp trên VNeID theo Phụ lục I."]}
 ];
 
 /* ---------------- lưới + popup ---------------- */
@@ -439,7 +524,64 @@ pop.addEventListener("click", e => { if(e.target.hasAttribute("data-close")) clo
 document.addEventListener("keydown", e => { if(e.key === "Escape" && pop.classList.contains("open")) closePop(); });
 
 buildGrid(document.getElementById("g-loi"), LOI);
-buildGrid(document.getElementById("g-giay"), GIAY);
+
+/* ---------------- sơ đồ tỏa tròn ---------------- */
+const hub = document.getElementById("hub");
+const spokes = document.getElementById("spokes");
+const detail = document.getElementById("detail");
+const coreT = document.getElementById("core-t"), coreS = document.getElementById("core-s");
+const NODES = [];
+
+GIAY.forEach((d,i) => {
+  const a = (-90 + i*(360/GIAY.length)) * Math.PI/180;
+  // bán kính theo % cạnh ô vuông, chừa chỗ cho nhãn
+  const R = 37;
+  const x = 50 + R*Math.cos(a), y = 50 + R*Math.sin(a);
+
+  const line = document.createElementNS("http://www.w3.org/2000/svg","line");
+  line.setAttribute("x1","50%"); line.setAttribute("y1","50%");
+  line.setAttribute("x2", x+"%"); line.setAttribute("y2", y+"%");
+  line.style.setProperty("--i", i);
+  spokes.appendChild(line);
+
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "node" + (d.gold ? " key" : "");
+  b.style.left = x+"%"; b.style.top = y+"%";
+  b.style.animationDelay = (240 + i*55) + "ms";
+  b.innerHTML = '<span class="bub">'+IC[d.i]+'</span><em>'+d.s+'</em>';
+  b.setAttribute("aria-label", d.t);
+  b.onclick = () => pick(i);
+  hub.appendChild(b);
+  NODES.push({el:b, line, d});
+});
+
+// độ dài nét vẽ cho hiệu ứng kẻ nối
+requestAnimationFrame(() => {
+  NODES.forEach(n => n.line.style.setProperty("--len", n.line.getTotalLength() || 200));
+});
+
+let picked = -1;
+function pick(i){
+  if(i === picked){           // chạm lại để đóng
+    picked = -1;
+    NODES.forEach(n => { n.el.classList.remove("sel"); n.line.classList.remove("on"); });
+    coreT.textContent = "VNeID";
+    coreS.textContent = "Chạm biểu tượng quanh đây";
+    detail.innerHTML = "";
+    return;
+  }
+  const d = GIAY[i];
+  NODES.forEach((n,j) => {
+    n.el.classList.toggle("sel", j === i);
+    n.line.classList.toggle("on", j === i);
+  });
+  picked = i;
+  coreT.innerHTML = d.s;
+  coreS.textContent = d.gold ? "Trọng tâm Chiến dịch" : "Tích hợp trên VNeID";
+  detail.innerHTML = '<div class="detail'+(d.gold ? " key" : "")+'"><h3>'+d.t+'</h3>'
+    + d.b.map(p => "<p>"+p+"</p>").join("") + '</div>';
+}
 
 /* ---------------- tabs ---------------- */
 const tabs = [["t-dan","p-dan"],["t-luc","p-luc"]];
