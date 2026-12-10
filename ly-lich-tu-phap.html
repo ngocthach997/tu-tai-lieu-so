@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lý lịch tư pháp – Hỏi nhanh, đáp gọn</title>
+<meta name="description" content="13 câu hỏi thường gặp về Phiếu lý lịch tư pháp: xin ở đâu từ 01/7/2026, nộp bằng cách nào, bao lâu có kết quả, Phiếu số 1 khác Phiếu số 2 ra sao, và những điều cơ quan, tổ chức KHÔNG được yêu cầu bạn nộp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lý lịch tư pháp – Hỏi nhanh, đáp gọn">
+<meta property="og:description" content="Từ 01/7/2026, Phiếu lý lịch tư pháp do Công an cấp tỉnh và Cục Hồ sơ nghiệp vụ cấp. 13 câu hỏi thường gặp, trả lời ngắn, có căn cứ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F4F1; --surface:#FFFFFF; --ink:#17231E; --muted:#5C6B63; --rule:#D5DBD5;
+  --green:#1E5A43; --green-soft:#E3EEE8; --gold:#B8912F;
+  --red:#7A2F35; --red-soft:#F6E8E9; --blue:#2F4F7A; --blue-soft:#E6ECF4;
+  --sans:"Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif:"Noto Serif", Georgia, "Times New Roman", serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#101714; --surface:#17211D; --ink:#E4EBE7; --muted:#9AAAA1; --rule:#2A3832;
+    --green:#6DB892; --green-soft:#1D2E27; --gold:#D6B460;
+    --red:#D98C93; --red-soft:#2D1E20; --blue:#7FA3D1; --blue-soft:#1A2330;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#101714; --surface:#17211D; --ink:#E4EBE7; --muted:#9AAAA1; --rule:#2A3832;
+  --green:#6DB892; --green-soft:#1D2E27; --gold:#D6B460;
+  --red:#D98C93; --red-soft:#2D1E20; --blue:#7FA3D1; --blue-soft:#1A2330;
+}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%;overflow-x:hidden}
+.wrap{max-width:660px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:var(--serif);letter-spacing:-.01em}
+a{color:var(--green)}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* ---------- motion engine ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .62s cubic-bezier(.2,.7,.3,1),transform .62s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+
+/* ---------- hero ---------- */
+.hero{padding-top:34px;padding-bottom:8px;position:relative}
+.hero::before{content:"";position:absolute;inset:-60px 0 auto 0;height:340px;background:radial-gradient(130% 62% at 50% 40%,var(--green-soft),transparent 70%);z-index:-1}
+.kicker{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--green);background:var(--green-soft);border:1px solid var(--rule);padding:6px 12px;border-radius:999px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:blip 2.2s ease-in-out infinite}
+@keyframes blip{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.72)}}
+h1{font-size:clamp(30px,8vw,44px);line-height:1.1;margin:16px 0 10px;font-weight:700}
+h1 .em{color:var(--green);position:relative;white-space:nowrap}
+h1 .em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.26em;background:var(--gold);opacity:.3;transform:scaleX(0);transform-origin:left;animation:swipe .9s .5s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes swipe{to{transform:scaleX(1)}}
+.lede{margin:0 0 20px;color:var(--muted);max-width:52ch}
+
+/* animated card */
+.stage{display:flex;justify-content:center;padding:6px 0 26px}
+.stage svg{width:min(100%,420px);height:auto}
+.draw{stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600);animation:draw 1.5s .25s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pop{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+.float{animation:float 4.5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* ---------- handover scene ---------- */
+.scene{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:20px 18px;margin:8px 0 28px}
+.hand{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;text-align:center}
+.hand .side{font-size:14px;line-height:1.35}
+.hand .old{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.hand .new{color:var(--green);font-weight:600}
+.hand .arrow{position:relative;width:46px;height:18px}
+.hand .arrow svg{display:block;color:var(--gold)}
+.hand .arrow::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.25;animation:slide 2.4s ease-in-out infinite}
+@keyframes slide{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
+.scene .date{text-align:center;margin:14px 0 0;font-size:13px;color:var(--muted)}
+.scene .date b{color:var(--ink)}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 34px}
+.stat{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:14px 14px 12px}
+.stat .n{font-family:var(--serif);font-weight:700;font-size:30px;line-height:1;color:var(--green);font-variant-numeric:tabular-nums}
+.stat .n small{font-size:15px;font-weight:500;margin-left:3px}
+.stat .l{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.35}
+
+/* ---------- section ---------- */
+section{padding:6px 0 30px}
+h2{font-size:clamp(21px,5.4vw,27px);margin:0 0 6px;font-weight:700;color:var(--green)}
+h2 + .sub{margin:0 0 18px;color:var(--muted);font-size:14.5px}
+
+/* ---------- FAQ ---------- */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--rule);background:var(--surface);color:var(--ink);font:500 13.5px var(--sans);padding:7px 13px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--paper)}
+.faq{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.qa{background:var(--surface);border:1px solid var(--rule);border-radius:12px;overflow:hidden;transition:border-color .25s,box-shadow .25s}
+.qa[open]{border-color:var(--green);box-shadow:0 6px 24px -14px rgba(30,90,67,.6)}
+.qa summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:flex-start;padding:15px 16px;font-weight:600;font-size:15.5px}
+.qa summary::-webkit-details-marker{display:none}
+.qa .qn{flex:none;width:25px;height:25px;border-radius:7px;background:var(--green-soft);color:var(--green);font:700 12.5px var(--sans);display:grid;place-items:center;margin-top:1px}
+.qa .caret{flex:none;margin-left:auto;width:11px;height:11px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translate(-2px,-2px);transition:transform .3s cubic-bezier(.2,.7,.3,1);align-self:center}
+.qa[open] .caret{transform:rotate(-135deg) translate(-3px,-3px)}
+.qa .ans{padding:0 16px 16px 53px;animation:unfold .4s cubic-bezier(.2,.7,.3,1)}
+@keyframes unfold{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.qa .ans p{margin:0 0 10px}
+.qa .ans p:last-child{margin-bottom:0}
+.lead{font-weight:600}
+.yes{color:var(--green)}
+.no{color:var(--red)}
+.cite{display:block;font-size:12.5px;color:var(--muted);border-left:2px solid var(--gold);padding-left:10px;margin-top:12px}
+.hid{display:none}
+
+/* ---------- compare ---------- */
+.cmp{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:560px){.cmp{grid-template-columns:1fr 1fr}}
+.card{border:1px solid var(--rule);border-radius:12px;padding:16px;background:var(--surface);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--c,var(--green))}
+.card h3{margin:2px 0 10px;font-size:18px;color:var(--c,var(--green))}
+.card ul{margin:0;padding-left:18px;font-size:14.5px}
+.card li{margin-bottom:7px}
+.card li:last-child{margin-bottom:0}
+.c1{--c:var(--green)}
+.c2{--c:var(--blue)}
+
+/* ---------- ways ---------- */
+.ways{display:grid;grid-template-columns:1fr;gap:10px}
+.way{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:15px 16px}
+.way .ic{flex:none;width:38px;height:38px;border-radius:10px;background:var(--green-soft);color:var(--green);display:grid;place-items:center}
+.way h3{margin:0 0 3px;font-size:16px}
+.way p{margin:0;font-size:14px;color:var(--muted)}
+.way .tag{display:inline-block;font-size:11.5px;font-weight:600;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+
+/* ---------- timeline ---------- */
+.tl{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:20px 18px}
+.bar{position:relative;height:9px;border-radius:999px;background:var(--green-soft);overflow:hidden;margin:10px 0 0}
+.bar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:999px;background:linear-gradient(90deg,var(--green),var(--gold));transition:width 1.3s cubic-bezier(.2,.7,.3,1)}
+.tl.in .bar i{width:var(--w)}
+.tl .row{margin-bottom:18px}
+.tl .row:last-child{margin-bottom:0}
+.tl .row .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.tl .row .top b{font-size:15px}
+.tl .row .top span{font-size:13px;color:var(--muted);text-align:right}
+
+/* ---------- vướng mắc ---------- */
+.fix{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.fix li{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:15px 16px;display:grid;grid-template-columns:1fr;gap:8px}
+.fix .sit b,.fix .act b{display:block;font-size:15px;margin-bottom:3px}
+.fix .sit b{color:var(--red)}
+.fix .act b{color:var(--green)}
+.fix .sit span,.fix .act span{display:block;font-size:13.5px;color:var(--muted)}
+.fix .go{color:var(--gold);display:flex;justify-content:center}
+.fix li.in .go svg{animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+@media(min-width:580px){
+  .fix li{grid-template-columns:1fr auto 1fr;align-items:center;gap:14px}
+  .fix .go svg{transform:rotate(-90deg)}
+  @keyframes nudge{0%,100%{transform:rotate(-90deg) translateY(-2px)}50%{transform:rotate(-90deg) translateY(3px)}}
+}
+
+/* ---------- alert ---------- */
+.alert{background:var(--red-soft);border:1px solid var(--rule);border-left:4px solid var(--red);border-radius:12px;padding:16px 18px}
+.alert h3{margin:0 0 8px;color:var(--red);font-size:17px}
+.alert ul{margin:0;padding-left:18px;font-size:14.5px}
+.alert li{margin-bottom:7px}
+.alert li:last-child{margin-bottom:0}
+
+/* ---------- cta ---------- */
+.cta{background:var(--green);color:#fff;border-radius:14px;padding:22px 20px;text-align:center}
+.cta h2{color:#fff;margin:0 0 8px}
+.cta p{margin:0 0 16px;opacity:.9;font-size:14.5px}
+.cta .btn{display:inline-block;background:#fff;color:var(--green);font-weight:600;font-size:15px;text-decoration:none;padding:11px 22px;border-radius:999px;transition:transform .2s}
+.cta .btn:hover{transform:translateY(-2px)}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 40px;font-size:13px;color:var(--muted)}
+footer p{margin:0 0 9px}
+footer a{color:var(--green)}
+.srcs{font-size:12.5px;line-height:1.7}
+</style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <span class="kicker"><span class="dot"></span>Hiệu lực từ 01/7/2026</span>
+  <h1>Lý lịch tư pháp:<br><span class="em">hỏi nhanh, đáp gọn</span></h1>
+  <p class="lede">13 câu hỏi người dân và doanh nghiệp hay hỏi nhất — trả lời ngắn, kèm căn cứ pháp lý.</p>
+
+  <div class="stage" aria-hidden="true">
+    <svg viewBox="0 0 400 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- phiếu -->
+      <g class="float">
+        <rect x="26" y="34" width="228" height="134" rx="12" fill="var(--surface)" stroke="var(--green)" stroke-width="2" class="draw" style="--len:740"/>
+        <rect x="46" y="56" width="74" height="9" rx="4.5" fill="var(--green)" opacity=".85" class="pop" style="animation-delay:1.0s"/>
+        <rect x="46" y="76" width="140" height="7" rx="3.5" fill="var(--ink)" opacity=".18" class="pop" style="animation-delay:1.12s"/>
+        <rect x="46" y="92" width="112" height="7" rx="3.5" fill="var(--ink)" opacity=".18" class="pop" style="animation-delay:1.2s"/>
+        <rect x="46" y="108" width="128" height="7" rx="3.5" fill="var(--ink)" opacity=".18" class="pop" style="animation-delay:1.28s"/>
+        <!-- QR -->
+        <g class="pop" style="animation-delay:1.45s">
+          <rect x="188" y="100" width="50" height="50" rx="6" fill="var(--green-soft)" stroke="var(--green)" stroke-width="1.5"/>
+          <rect x="196" y="108" width="12" height="12" rx="2" fill="var(--green)"/>
+          <rect x="218" y="108" width="12" height="12" rx="2" fill="var(--green)"/>
+          <rect x="196" y="130" width="12" height="12" rx="2" fill="var(--green)"/>
+          <rect x="218" y="130" width="6" height="6" rx="1" fill="var(--green)"/>
+          <rect x="228" y="140" width="6" height="6" rx="1" fill="var(--green)"/>
+        </g>
+        <!-- dấu tích -->
+        <g class="pop" style="animation-delay:1.7s">
+          <circle cx="46" cy="140" r="15" fill="var(--gold)" opacity=".16"/>
+          <path d="M39 140l5 5 9-11" stroke="var(--gold)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </g>
+      <!-- điện thoại VNeID -->
+      <g class="float" style="animation-delay:-2.2s">
+        <rect x="282" y="20" width="92" height="156" rx="16" fill="var(--surface)" stroke="var(--gold)" stroke-width="2" class="draw" style="--len:620;animation-delay:.6s"/>
+        <rect x="316" y="28" width="24" height="4" rx="2" fill="var(--gold)" opacity=".5" class="pop" style="animation-delay:1.5s"/>
+        <rect x="294" y="48" width="68" height="40" rx="7" fill="var(--green-soft)" class="pop" style="animation-delay:1.6s"/>
+        <path d="M312 68l6 6 11-13" stroke="var(--green)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pop" style="animation-delay:1.85s"/>
+        <rect x="294" y="100" width="68" height="7" rx="3.5" fill="var(--ink)" opacity=".18" class="pop" style="animation-delay:1.7s"/>
+        <rect x="294" y="115" width="48" height="7" rx="3.5" fill="var(--ink)" opacity=".18" class="pop" style="animation-delay:1.78s"/>
+        <rect x="294" y="130" width="58" height="7" rx="3.5" fill="var(--ink)" opacity=".18" class="pop" style="animation-delay:1.86s"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<main>
+
+<!-- ===== chuyển đầu mối ===== -->
+<div class="wrap">
+  <div class="scene rv">
+    <div class="hand">
+      <div class="side old">Sở Tư pháp<br>Trung tâm Lý lịch tư pháp quốc gia</div>
+      <div class="arrow" aria-hidden="true">
+        <svg width="46" height="18" viewBox="0 0 46 18" fill="none"><path d="M2 9h40m0 0l-8-6m8 6l-8 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="side new">Công an cấp tỉnh<br>Cục Hồ sơ nghiệp vụ (V06)</div>
+    </div>
+    <p class="date">Thẩm quyền cấp Phiếu chuyển sang Bộ Công an từ <b>01/7/2026</b> theo Luật 107/2025/QH15.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat rv"><div class="n" data-to="5">0<small>ngày làm việc</small></div><div class="l">Thời hạn cấp Phiếu (trước đây 10 ngày)</div></div>
+    <div class="stat rv"><div class="n" data-to="8">0<small>giờ làm việc</small></div><div class="l">Hồ sơ trực tuyến “đúng, đủ, sạch, sống”</div></div>
+    <div class="stat rv"><div class="n" data-to="15">0<small>ngày</small></div><div class="l">Tối đa, nếu phải xác minh</div></div>
+    <div class="stat rv"><div class="n" data-to="16">0<small>tuổi</small></div><div class="l">Từ đủ 16 tuổi được tự yêu cầu cấp Phiếu</div></div>
+  </div>
+</div>
+
+<!-- ===== FAQ ===== -->
+<section class="wrap">
+  <h2 class="rv">Câu hỏi thường gặp</h2>
+  <p class="sub rv">Chạm vào câu hỏi để xem câu trả lời.</p>
+
+  <div class="chips rv" id="chips" role="group" aria-label="Lọc câu hỏi theo nhóm"></div>
+
+  <ul class="faq" id="faq"></ul>
+</section>
+
+<!-- ===== so sánh phiếu ===== -->
+<section class="wrap">
+  <h2 class="rv">Phiếu số 1 hay Phiếu số 2?</h2>
+  <p class="sub rv">Chọn sai loại phiếu là lý do phổ biến khiến hồ sơ phải làm lại.</p>
+  <div class="cmp">
+    <div class="card c1 rv">
+      <h3>Phiếu số 1</h3>
+      <ul>
+        <li>Cấp cho <b>công dân Việt Nam, người nước ngoài đã hoặc đang cư trú tại Việt Nam</b> và cơ quan, tổ chức có thẩm quyền.</li>
+        <li><b>Chỉ ghi án tích chưa được xóa.</b> Án tích đã xóa thì không hiện trên phiếu.</li>
+        <li>Thông tin cấm đảm nhiệm chức vụ, thành lập, quản lý doanh nghiệp, hợp tác xã <b>chỉ ghi khi có yêu cầu</b>.</li>
+        <li>Dùng cho quản lý nhân sự, đăng ký kinh doanh…</li>
+      </ul>
+    </div>
+    <div class="card c2 rv">
+      <h3>Phiếu số 2</h3>
+      <ul>
+        <li>Cấp cho <b>cơ quan tiến hành tố tụng</b> và cho <b>chính cá nhân</b> để biết nội dung lý lịch tư pháp của mình.</li>
+        <li><b>Ghi đầy đủ</b> án tích đã xóa và chưa xóa, kèm các lệnh cấm.</li>
+        <li>Cơ quan, tổ chức <b>không được yêu cầu</b> người dân nộp Phiếu số 2.</li>
+        <li>Muốn xin cả hai loại thì nộp <b>02 bộ hồ sơ</b>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3 cách nộp ===== -->
+<section class="wrap">
+  <h2 class="rv">Ba cách nộp hồ sơ</h2>
+  <p class="sub rv">Nộp tại cơ quan có thẩm quyền nơi cư trú hoặc nơi gần nhất.</p>
+  <div class="ways">
+    <div class="way rv">
+      <div class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="6" y="2" width="12" height="20" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M10 18h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+      <div><h3>Trực tuyến <span class="tag">nhanh nhất</span></h3><p>Qua <b>VNeID</b> hoặc <b>Cổng Dịch vụ công quốc gia</b> (tài khoản định danh mức 2). Tờ khai tự động điền, phí thanh toán điện tử, nhận Phiếu điện tử.</p></div>
+    </div>
+    <div class="way rv">
+      <div class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 10l9-6 9 6v10a1 1 0 01-1 1H4a1 1 0 01-1-1V10z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 21v-7h6v7" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+      <div><h3>Trực tiếp</h3><p>Tại <b>Công an cấp tỉnh</b> hoặc <b>Cục Hồ sơ nghiệp vụ</b>. Dành cho người chưa có định danh mức 2, người nước ngoài, người làm thay hoặc được ủy quyền.</p></div>
+    </div>
+    <div class="way rv">
+      <div class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="5" width="19" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M3 7l9 6 9-6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+      <div><h3>Qua bưu chính</h3><p>Nhận Phiếu bản giấy. Thời hạn phản hồi hồ sơ là 01 ngày làm việc.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== thời hạn ===== -->
+<section class="wrap">
+  <h2 class="rv">Chờ bao lâu?</h2>
+  <p class="sub rv">Hai mốc khác nhau: thời hạn <i>phản hồi hồ sơ</i> và thời hạn <i>cấp Phiếu</i>.</p>
+  <div class="tl rv" id="tl">
+    <div class="row">
+      <div class="top"><b>Phản hồi hồ sơ</b><span>trực tiếp 01 giờ · trực tuyến 08 giờ làm việc · bưu chính 01 ngày làm việc</span></div>
+      <div class="bar" style="--w:22%"><i></i></div>
+    </div>
+    <div class="row">
+      <div class="top"><b>Cấp Phiếu – hồ sơ “sạch”</b><span>08 giờ làm việc, nộp trực tuyến</span></div>
+      <div class="bar" style="--w:36%"><i></i></div>
+    </div>
+    <div class="row">
+      <div class="top"><b>Cấp Phiếu – thông thường</b><span>không quá 05 ngày làm việc</span></div>
+      <div class="bar" style="--w:62%"><i></i></div>
+    </div>
+    <div class="row">
+      <div class="top"><b>Trường hợp phải xác minh</b><span>tối đa 15 ngày</span></div>
+      <div class="bar" style="--w:100%"><i></i></div>
+    </div>
+    <p class="cite">Luật Lý lịch tư pháp (sửa đổi bởi Luật 107/2025/QH15); Nghị định 216/2026/NĐ-CP; Quyết định 4192/QĐ-BCA ngày 30/6/2026. Nếu dự kiến quá hạn, chậm nhất 01 ngày trước hạn cơ quan phải gửi Phiếu xin lỗi và hẹn lại.</p>
+  </div>
+</section>
+
+<!-- ===== vướng mắc ===== -->
+<section class="wrap">
+  <h2 class="rv">Gặp vướng mắc thì đi đâu?</h2>
+  <p class="sub rv">Năm tình huống hay gặp nhất khi làm Phiếu — và nơi xử lý.</p>
+  <ol class="fix">
+    <li class="rv">
+      <div class="sit"><b>Tờ khai hiện sai nơi thường trú, sai họ tên, ngày sinh</b><span>Tờ khai trực tuyến tự động điền từ Cơ sở dữ liệu quốc gia về dân cư nên không sửa tay được.</span></div>
+      <div class="go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 4v16m0 0l-6-6m6 6l6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="act"><b>Công an xã, phường nơi đăng ký thường trú</b><span>Mang căn cước đến đề nghị điều chỉnh dữ liệu cư trú, dữ liệu dân cư. Dữ liệu cập nhật xong mới nộp lại hồ sơ cấp Phiếu.</span></div>
+    </li>
+    <li class="rv">
+      <div class="sit"><b>Thông tin án tích trên VNeID không đúng</b><span>Ví dụ đã được xóa án tích nhưng vẫn hiển thị.</span></div>
+      <div class="go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 4v16m0 0l-6-6m6 6l6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="act"><b>Cơ quan cấp Phiếu – Công an cấp tỉnh</b><span>Đề nghị chỉnh sửa; cơ quan kiểm tra, xác minh, điều chỉnh và thông báo kết quả cho bạn.</span></div>
+    </li>
+    <li class="rv">
+      <div class="sit"><b>Chưa có tài khoản định danh mức 2</b><span>Không nộp trực tuyến được.</span></div>
+      <div class="go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 4v16m0 0l-6-6m6 6l6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="act"><b>Nộp trực tiếp hoặc qua bưu chính</b><span>Hoặc đến Công an xã, phường làm tài khoản định danh mức 2 trước, rồi nộp trực tuyến.</span></div>
+    </li>
+    <li class="rv">
+      <div class="sit"><b>Hồ sơ nộp trên Cổng Dịch vụ công tỉnh, nay bị treo</b><span>Từ 01/6/2026, Cổng Dịch vụ công cấp tỉnh ngừng cung cấp dịch vụ này.</span></div>
+      <div class="go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 4v16m0 0l-6-6m6 6l6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="act"><b>Nộp lại trên Cổng Dịch vụ công quốc gia hoặc VNeID</b><span>Hồ sơ tồn, hồ sơ bị treo được hướng dẫn xử lý dứt điểm; liên hệ cơ quan tiếp nhận để được hướng dẫn.</span></div>
+    </li>
+    <li class="rv">
+      <div class="sit"><b>Quá hạn vẫn chưa nhận được Phiếu</b><span>Hạn là 05 ngày làm việc, hoặc 15 ngày nếu phải xác minh.</span></div>
+      <div class="go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 4v16m0 0l-6-6m6 6l6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="act"><b>Cơ quan phải gửi Phiếu xin lỗi và hẹn lại</b><span>Chậm nhất 01 ngày trước hạn. Nếu không nhận được, liên hệ trực tiếp cơ quan tiếp nhận hồ sơ.</span></div>
+    </li>
+  </ol>
+  <p class="cite rv">Nghị định 216/2026/NĐ-CP; Thông tư 101/2026/TT-BCA; Công văn 10168/V01-TTTTCH ngày 29/8/2026. Phần “đi đâu” là hướng dẫn thao tác thực tế, không phải trích nguyên văn điều khoản.</p>
+</section>
+
+<!-- ===== cảnh báo ===== -->
+<section class="wrap">
+  <div class="alert rv">
+    <h3>Những việc bị nghiêm cấm</h3>
+    <ul>
+      <li><b>Giả mạo giấy tờ</b> để yêu cầu cấp Phiếu; làm sai lệch nội dung Phiếu.</li>
+      <li><b>Sử dụng Phiếu của người khác</b> trái pháp luật, xâm phạm bí mật đời tư.</li>
+      <li>Khai thác, sửa chữa, làm sai lệch, hủy hoại dữ liệu lý lịch tư pháp trái phép; cung cấp thông tin sai sự thật.</li>
+      <li>Cấp Phiếu <b>sai nội dung, sai thẩm quyền</b>.</li>
+      <li><b>Khuyến cáo:</b> chỉ nộp hồ sơ qua VNeID, Cổng Dịch vụ công quốc gia hoặc trực tiếp tại cơ quan Công an. Không giao tài khoản định danh, giấy tờ tùy thân cho “dịch vụ làm nhanh”.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="wrap">
+  <div class="cta rv">
+    <h2>Kiểm tra ngay trên VNeID</h2>
+    <p>Thông tin lý lịch tư pháp hiển thị trên VNeID gồm tình trạng án tích, tình trạng bị cấm đảm nhiệm chức vụ và thời gian cập nhật — và có giá trị như Phiếu. Thấy sai sót, bạn có quyền đề nghị chỉnh sửa; cơ quan cấp Phiếu sẽ xác minh.</p>
+    <a class="btn" href="index.html">Mở Tủ tài liệu số</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p><b>Nguồn:</b> trang này tóm lược từ các văn bản dưới đây, phục vụ tuyên truyền, phổ biến. Khi trích dẫn trong văn bản chính thức, đối chiếu với văn bản gốc.</p>
+  <p class="srcs">
+    Luật Lý lịch tư pháp số 28/2009/QH12, sửa đổi bởi Luật 68/2020/QH14 và Luật 107/2025/QH15 — văn bản hợp nhất 02/VBHN-VPQH ngày 05/02/2026 · Nghị định 216/2026/NĐ-CP ngày 18/6/2026 · Thông tư 101/2026/TT-BCA ngày 24/6/2026 · Quyết định 4192/QĐ-BCA ngày 30/6/2026 · Công văn 10168/V01-TTTTCH ngày 29/8/2026.
+  </p>
+  <p>Hồ sơ tiếp nhận hoặc đóng dấu bưu chính <b>trước 01/7/2026</b> được giải quyết theo quy định cũ.</p>
+</footer>
+
+<script>
+/* ---------- dữ liệu câu hỏi ---------- */
+const GROUPS = [["all","Tất cả"],["cb","Cơ bản"],["tt","Thủ tục"],["qu","Quyền của bạn"]];
+const QA = [
+ {g:"cb", q:"Lý lịch tư pháp là gì?",
+  a:["Là thông tin chứng minh một người <b>có hay không có án tích</b>, có bị cấm đảm nhiệm chức vụ, thành lập, quản lý doanh nghiệp, hợp tác xã hay không.",
+     "Lý lịch tư pháp còn <b>ghi nhận việc xóa án tích</b>, tạo điều kiện cho người từng bị kết án tái hòa nhập cộng đồng."],
+  c:"Luật Lý lịch tư pháp, văn bản hợp nhất 02/VBHN-VPQH ngày 05/02/2026."},
+
+ {g:"cb", q:"Từ 01/7/2026, xin Phiếu ở đâu?",
+  a:["<span class='lead yes'>Công an cấp tỉnh</span> hoặc <span class='lead yes'>Cục Hồ sơ nghiệp vụ (V06) – Bộ Công an.</span>",
+     "Không còn nộp tại Sở Tư pháp hay Trung tâm Lý lịch tư pháp quốc gia. Bộ Công an thay Bộ Tư pháp quản lý cơ sở dữ liệu lý lịch tư pháp và thực hiện dịch vụ công cấp Phiếu."],
+  c:"Luật 107/2025/QH15, hiệu lực 01/7/2026."},
+
+ {g:"tt", q:"Nộp hồ sơ bằng cách nào?",
+  a:["Ba cách: <b>trực tuyến</b> qua VNeID hoặc Cổng Dịch vụ công quốc gia; <b>trực tiếp</b> tại cơ quan có thẩm quyền nơi cư trú hoặc nơi gần nhất; <b>qua bưu chính</b>.",
+     "Nộp trực tuyến nhận Phiếu điện tử; nộp trực tiếp hoặc bưu chính nhận Phiếu giấy.",
+     "Lưu ý: từ <b>01/6/2026</b>, dịch vụ này được cung cấp trên Cổng Dịch vụ công quốc gia liên thông VNeID; <b>Cổng Dịch vụ công cấp tỉnh ngừng cung cấp</b>."],
+  c:"Nghị định 216/2026/NĐ-CP; Thông tư 101/2026/TT-BCA; Công văn 10168/V01-TTTTCH ngày 29/8/2026."},
+
+ {g:"tt", q:"Bao lâu thì có kết quả?",
+  a:["Thời hạn cấp Phiếu <b>không quá 05 ngày làm việc</b> (trước đây là 10 ngày). Trường hợp phải xác minh thì <b>không quá 15 ngày</b>.",
+     "Hồ sơ nộp trực tuyến có dữ liệu “đúng, đủ, sạch, sống” được rút ngắn còn <b>08 giờ làm việc</b>.",
+     "Nếu dự kiến quá hạn, chậm nhất 01 ngày trước hạn cơ quan phải gửi <b>Phiếu xin lỗi và hẹn lại</b>."],
+  c:"Luật 107/2025/QH15; Quyết định 4192/QĐ-BCA ngày 30/6/2026; Thông tư 101/2026/TT-BCA."},
+
+ {g:"cb", q:"Phiếu số 1 và Phiếu số 2 khác nhau thế nào?",
+  a:["<b>Phiếu số 1</b> cấp cho cá nhân và cơ quan, tổ chức có thẩm quyền; <b>chỉ ghi án tích chưa được xóa</b>; thông tin về cấm đảm nhiệm chức vụ, thành lập, quản lý doanh nghiệp chỉ ghi khi có yêu cầu.",
+     "<b>Phiếu số 2</b> cấp cho cơ quan tiến hành tố tụng và cho chính cá nhân để biết nội dung lý lịch tư pháp của mình; <b>ghi đầy đủ án tích đã xóa và chưa xóa</b>, kèm các lệnh cấm.",
+     "Muốn xin cả hai loại thì nộp <b>02 bộ hồ sơ</b>."],
+  c:"Luật Lý lịch tư pháp (VBHN 02/VBHN-VPQH); Thông tư 101/2026/TT-BCA."},
+
+ {g:"qu", q:"Công ty, trường học đòi nộp Phiếu số 2 — có đúng không?",
+  a:["<span class='lead no'>Không đúng.</span> Cơ quan, tổ chức <b>không được yêu cầu người dân nộp Phiếu số 2</b>.",
+     "Phiếu số 1 cũng <b>chỉ được yêu cầu khi luật, nghị quyết, pháp lệnh, nghị định có quy định</b> — không phải muốn đòi lúc nào cũng được."],
+  c:"Luật 107/2025/QH15."},
+
+ {g:"qu", q:"Ai được yêu cầu cấp Phiếu?",
+  a:["Cá nhân <b>từ đủ 16 tuổi</b> có quyền yêu cầu cấp Phiếu lý lịch tư pháp của mình.",
+     "Được yêu cầu cấp cho <b>cha, mẹ, vợ, chồng, con, người mình giám hộ</b>, hoặc làm theo <b>ủy quyền</b>."],
+  c:"Luật 107/2025/QH15; Nghị định 216/2026/NĐ-CP."},
+
+ {g:"qu", q:"Phiếu điện tử có giá trị như bản giấy không?",
+  a:["<span class='lead yes'>Có.</span> Phiếu có bản điện tử và bản giấy, <b>giá trị pháp lý như nhau</b>.",
+     "Thông tin lý lịch tư pháp <b>hiển thị trên VNeID có giá trị như Phiếu</b>. Mỗi Phiếu có <b>mã QR</b> để xác thực; Phiếu điện tử được ký số và trả về VNeID, Cổng Dịch vụ công quốc gia."],
+  c:"Luật 107/2025/QH15; Thông tư 101/2026/TT-BCA."},
+
+ {g:"cb", q:"Án tích đã được xóa thì Phiếu ghi gì?",
+  a:["<b>Phiếu số 1 không ghi</b> án tích đã được xóa. <b>Phiếu số 2 ghi đầy đủ</b> cả án tích đã xóa và chưa xóa.",
+     "Khi đương nhiên được xóa án tích hoặc Tòa án quyết định xóa án tích, cơ quan cấp Phiếu <b>cập nhật “đã được xóa án tích”</b>; dữ liệu được đồng bộ chậm nhất 01 ngày làm việc."],
+  c:"Luật Lý lịch tư pháp (VBHN 02/VBHN-VPQH); Nghị định 216/2026/NĐ-CP."},
+
+ {g:"tt", q:"Có phải nộp lại giấy tờ đã có trên hệ thống không?",
+  a:["<span class='lead no'>Không.</span> Thông tin đã có trong cơ sở dữ liệu được kết nối thì <b>không yêu cầu người dân cung cấp lại</b>.",
+     "Tờ khai trực tuyến <b>tự động điền</b> thông tin nhân thân từ Cơ sở dữ liệu quốc gia về dân cư."],
+  c:"Luật Lý lịch tư pháp (VBHN 02/VBHN-VPQH); Nghị định 216/2026/NĐ-CP; Thông tư 101/2026/TT-BCA."},
+
+ {g:"qu", q:"Cơ quan nhà nước có được đòi tôi nộp Phiếu không?",
+  a:["Cơ quan nhà nước, cơ quan tiến hành tố tụng <b>khai thác thông tin qua kết nối dữ liệu</b>, không yêu cầu cá nhân nộp Phiếu.",
+     "Việc khai thác và sử dụng thông tin lý lịch tư pháp <b>trên VNeID không mất phí</b>. Khi nộp hồ sơ trực tuyến, phí cấp Phiếu được thanh toán điện tử theo quy định."],
+  c:"Luật 107/2025/QH15; Thông tư 101/2026/TT-BCA."},
+
+ {g:"qu", q:"Thông tin trên VNeID bị sai thì làm sao?",
+  a:["Cá nhân <b>có quyền đề nghị chỉnh sửa</b>; cơ quan cấp Phiếu kiểm tra, xác minh, điều chỉnh và <b>thông báo kết quả</b>.",
+     "Thông tin hiển thị trên VNeID gồm tình trạng án tích, tình trạng bị cấm đảm nhiệm chức vụ và thời gian cập nhật."],
+  c:"Nghị định 216/2026/NĐ-CP; Thông tư 101/2026/TT-BCA."},
+
+ {g:"tt", q:"Hồ sơ nộp trước 01/7/2026 thì giải quyết thế nào?",
+  a:["Hồ sơ <b>tiếp nhận hoặc đóng dấu bưu chính trước 01/7/2026</b> được giải quyết theo quy định cũ."],
+  c:"Luật 107/2025/QH15; Nghị định 216/2026/NĐ-CP."}
+];
+
+/* ---------- dựng FAQ ---------- */
+const faqEl = document.getElementById("faq");
+const chipsEl = document.getElementById("chips");
+let filter = "all";
+
+function buildChips(){
+  chipsEl.innerHTML = "";
+  for(const [k,label] of GROUPS){
+    const n = k==="all" ? QA.length : QA.filter(x=>x.g===k).length;
+    const b = document.createElement("button");
+    b.className = "chip"; b.type = "button";
+    b.textContent = label + " · " + n;
+    b.setAttribute("aria-pressed", String(filter===k));
+    b.onclick = () => { filter = k; buildChips(); applyFilter(); };
+    chipsEl.appendChild(b);
+  }
+}
+
+function buildFaq(){
+  QA.forEach((item, i) => {
+    const li = document.createElement("li");
+    li.className = "rv";
+    li.dataset.g = item.g;
+    li.style.transitionDelay = Math.min(i,6)*45 + "ms";
+
+    const d = document.createElement("details");
+    d.className = "qa";
+
+    const s = document.createElement("summary");
+    const n = document.createElement("span");
+    n.className = "qn"; n.textContent = String(i+1).padStart(2,"0");
+    const t = document.createElement("span"); t.textContent = item.q;
+    const car = document.createElement("span"); car.className = "caret"; car.setAttribute("aria-hidden","true");
+    s.append(n, t, car);
+
+    const ans = document.createElement("div");
+    ans.className = "ans";
+    for(const p of item.a){ const el = document.createElement("p"); el.innerHTML = p; ans.appendChild(el); }
+    const cite = document.createElement("span");
+    cite.className = "cite"; cite.textContent = "Căn cứ: " + item.c;
+    ans.appendChild(cite);
+
+    d.append(s, ans);
+    li.appendChild(d);
+    faqEl.appendChild(li);
+  });
+}
+
+function applyFilter(){
+  for(const li of faqEl.children){
+    const show = filter==="all" || li.dataset.g===filter;
+    li.classList.toggle("hid", !show);
+    if(show && !li.classList.contains("in")) io.observe(li);
+  }
+}
+
+/* ---------- reveal khi cuộn ---------- */
+const io = new IntersectionObserver((entries) => {
+  for(const e of entries){
+    if(!e.isIntersecting) continue;
+    e.target.classList.add("in");
+    io.unobserve(e.target);
+    const num = e.target.querySelector(".n[data-to]");
+    if(num) countUp(num);
+  }
+}, {rootMargin:"0px 0px -8% 0px", threshold:.12});
+
+function countUp(el){
+  const to = +el.dataset.to;
+  const small = el.querySelector("small");
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){
+    el.firstChild.nodeValue = to; return;
+  }
+  const dur = 900, t0 = performance.now();
+  const step = (t) => {
+    const p = Math.min(1,(t-t0)/dur);
+    const v = Math.round(to * (1 - Math.pow(1-p, 3)));
+    el.firstChild.nodeValue = v;
+    if(p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+  void small;
+}
+
+buildChips();
+buildFaq();
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+applyFilter();
+</script>
+</body>
+</html>

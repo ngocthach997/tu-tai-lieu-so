@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chiến dịch 15 ngày, đêm – Tích hợp giấy tờ, tài khoản trên VNeID</title>
+<meta name="description" content="Từ 28/11 đến 12/12/2026, lực lượng Công an xã, phường cùng đoàn viên, thanh niên, hội viên phụ nữ hỗ trợ Nhân dân tích hợp giấy tờ, tài khoản thanh toán và liên kết tài khoản an sinh xã hội trên VNeID. Miễn phí, hỗ trợ tận nhà.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chiến dịch “15 ngày, đêm” – Tích hợp giấy tờ, tài khoản trên VNeID">
+<meta property="og:description" content="28/11 – 12/12/2026. Công an xã, phường hỗ trợ Nhân dân tích hợp giấy tờ, tài khoản thanh toán, liên kết tài khoản an sinh xã hội trên VNeID. Cán bộ không bao giờ hỏi mật khẩu hay mã OTP của bạn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F4F1; --surface:#FFFFFF; --ink:#17231E; --muted:#5C6B63; --rule:#D5DBD5;
+  --green:#1E5A43; --green-soft:#E3EEE8; --gold:#B8912F; --gold-soft:#F7EFD9;
+  --red:#7A2F35; --red-soft:#F6E8E9; --blue:#2F4F7A; --blue-soft:#E6ECF4;
+  --sans:"Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif:"Noto Serif", Georgia, "Times New Roman", serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#101714; --surface:#17211D; --ink:#E4EBE7; --muted:#9AAAA1; --rule:#2A3832;
+    --green:#6DB892; --green-soft:#1D2E27; --gold:#D6B460; --gold-soft:#2A2416;
+    --red:#D98C93; --red-soft:#2D1E20; --blue:#7FA3D1; --blue-soft:#1A2330;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#101714; --surface:#17211D; --ink:#E4EBE7; --muted:#9AAAA1; --rule:#2A3832;
+  --green:#6DB892; --green-soft:#1D2E27; --gold:#D6B460; --gold-soft:#2A2416;
+  --red:#D98C93; --red-soft:#2D1E20; --blue:#7FA3D1; --blue-soft:#1A2330;
+}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%;overflow-x:hidden}
+.wrap{max-width:660px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:var(--serif);letter-spacing:-.01em}
+a{color:var(--green)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .62s cubic-bezier(.2,.7,.3,1),transform .62s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+
+/* ---------- hero ---------- */
+.hero{padding-top:30px;padding-bottom:10px;position:relative;text-align:center}
+.hero::before{content:"";position:absolute;inset:-70px 0 auto 0;height:380px;z-index:-1;
+  background:radial-gradient(135% 60% at 50% 38%,var(--green-soft),transparent 72%)}
+.unit{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);background:var(--gold-soft);border:1px solid var(--gold);padding:6px 14px;border-radius:999px}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:blip 1.8s ease-in-out infinite}
+@keyframes blip{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.7)}}
+h1{font-size:clamp(32px,9vw,50px);line-height:1.05;margin:18px 0 6px;font-weight:700}
+h1 .q{color:var(--green);display:block}
+.tag{font-family:var(--sans);font-weight:600;font-size:clamp(15px,4vw,18px);color:var(--ink);margin:0 auto 20px;max-width:30ch}
+.when{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:8px 18px}
+.when b{color:var(--green)}
+
+/* đếm ngược */
+.cd{margin:22px auto 6px;max-width:360px}
+.cd .n{font-family:var(--serif);font-weight:700;font-size:clamp(44px,13vw,64px);line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.cd .l{font-size:13.5px;color:var(--muted);margin-top:2px}
+
+/* ---------- tiến trình ---------- */
+.phases{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:26px 0 8px}
+@media(min-width:520px){.phases{grid-template-columns:3fr 9fr 3fr}}
+.ph{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:10px 8px;text-align:center;position:relative;overflow:hidden;transition:border-color .3s,background .3s}
+.ph b{display:block;font-size:12.5px;line-height:1.25}
+.ph span{display:block;font-size:11px;color:var(--muted);margin-top:4px;line-height:1.3}
+.ph.now{border-color:var(--gold);background:var(--gold-soft)}
+.ph.now::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(184,145,47,.22),transparent);animation:sweep 2.6s ease-in-out infinite}
+@keyframes sweep{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
+.ph.done{opacity:.55}
+.ph .pin{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-top:5px}
+
+/* ---------- tabs ---------- */
+.tabs{position:sticky;top:0;z-index:20;background:var(--paper);padding:14px 0 12px;border-bottom:1px solid var(--rule);margin-top:26px}
+.tabs .inner{display:flex;gap:8px;max-width:624px;margin:0 auto;padding:0 18px}
+.tab{flex:1;border:1px solid var(--rule);background:var(--surface);color:var(--ink);font:600 14px var(--sans);padding:10px 12px;border-radius:10px;cursor:pointer;transition:background .22s,color .22s,border-color .22s}
+.tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:var(--paper)}
+
+section{padding:28px 0 6px}
+h2{font-size:clamp(22px,5.6vw,29px);margin:0 0 6px;font-weight:700;color:var(--green)}
+h2 + .sub{margin:0 0 20px;color:var(--muted);font-size:14.5px}
+
+/* ---------- 3 việc ---------- */
+.jobs{display:grid;grid-template-columns:1fr;gap:10px}
+.job{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:16px}
+.job .ic{flex:none;width:40px;height:40px;border-radius:11px;background:var(--green-soft);color:var(--green);display:grid;place-items:center}
+.job h3{margin:0 0 3px;font-size:16.5px}
+.job p{margin:0;font-size:14px;color:var(--muted)}
+.job.star{border-color:var(--gold);background:var(--gold-soft)}
+.job.star .ic{background:var(--surface);color:var(--gold)}
+.job.star .pin{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:1px 8px;margin-left:7px;vertical-align:2px}
+
+/* ---------- lưới bấm mở ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{position:relative;text-align:left;background:var(--surface);border:1px solid var(--rule);border-radius:13px;padding:15px 14px 14px;cursor:pointer;font:inherit;color:inherit;
+  transition:transform .22s cubic-bezier(.2,.7,.3,1),box-shadow .22s,border-color .22s}
+.tile:hover,.tile:focus-visible{transform:translateY(-3px);border-color:var(--green);box-shadow:0 10px 26px -16px rgba(30,90,67,.75)}
+.tile .ic{width:34px;height:34px;border-radius:9px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;margin-bottom:10px}
+.tile b{display:block;font-size:14.5px;line-height:1.3}
+.tile .more{display:block;font-size:11.5px;color:var(--gold);font-weight:600;margin-top:8px}
+.tile .more::after{content:" ↗"}
+.tile.gold .ic{background:var(--gold-soft);color:var(--gold)}
+.tile.gold{border-color:var(--gold)}
+
+/* ---------- căn cứ, các bước ---------- */
+.cite{display:block;font-size:12.5px;color:var(--muted);border-left:2px solid var(--gold);padding-left:10px;margin:14px 0 0}
+.step-h{font-size:16.5px;margin:22px 0 10px;color:var(--ink)}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:15px 16px 14px 52px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:14px;width:26px;height:26px;border-radius:8px;
+  background:var(--green);color:var(--paper);font:700 13px var(--sans);display:grid;place-items:center}
+.steps li > b{display:block;font-size:15px;margin-bottom:4px;color:var(--green)}
+.steps li > span{display:block;font-size:14px}
+.steps li span b{color:var(--ink)}
+
+/* ---------- sơ đồ tỏa tròn ---------- */
+.hub{position:relative;width:100%;max-width:360px;margin:0 auto;aspect-ratio:1/1}
+.hub .spokes{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hub .spokes line{stroke:var(--rule);stroke-width:1.5;stroke-dasharray:var(--len,200);stroke-dashoffset:var(--len,200)}
+.hub.in .spokes line{animation:draw .9s cubic-bezier(.4,0,.2,1) forwards;animation-delay:calc(var(--i)*60ms + 200ms)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hub .spokes line.on{stroke:var(--gold);stroke-width:2.5}
+
+.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:106px;height:106px;border-radius:50%;
+  background:var(--green);color:#fff;display:grid;place-content:center;text-align:center;padding:8px;z-index:2;
+  box-shadow:0 0 0 6px var(--green-soft)}
+.core b{display:block;font-family:var(--serif);font-size:15px;line-height:1.2}
+.core span{display:block;font-size:10.5px;opacity:.82;margin-top:3px;line-height:1.3}
+.core .ring{position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--green);opacity:0;animation:halo 3s ease-out infinite}
+@keyframes halo{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.45);opacity:0}}
+
+.node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;
+  width:76px;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit;z-index:3;
+  opacity:0;animation:nodeIn .45s cubic-bezier(.2,1.4,.4,1) forwards}
+.hub:not(.in) .node{animation-play-state:paused}
+@keyframes nodeIn{from{opacity:0;transform:translate(-50%,-50%) scale(.4)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.node .bub{width:50px;height:50px;border-radius:50%;background:var(--surface);border:1.5px solid var(--rule);color:var(--green);
+  display:grid;place-items:center;transition:transform .22s cubic-bezier(.2,.7,.3,1),border-color .22s,background .22s,box-shadow .22s}
+.node em{font-style:normal;font-size:10.5px;font-weight:600;line-height:1.2;text-align:center;color:var(--muted);transition:color .22s}
+.node:hover .bub,.node:focus-visible .bub{transform:scale(1.12);border-color:var(--green)}
+.node.key .bub{border-color:var(--gold);background:var(--gold-soft);color:var(--gold)}
+.node.sel .bub{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 0 0 5px var(--green-soft);transform:scale(1.14)}
+.node.sel.key .bub{background:var(--gold);border-color:var(--gold);color:#fff;box-shadow:0 0 0 5px var(--gold-soft)}
+.node.sel em{color:var(--ink)}
+
+.detail{margin:14px auto 0;max-width:440px;background:var(--surface);border:1px solid var(--green);border-radius:14px;padding:18px 18px 16px;
+  animation:slideIn .34s cubic-bezier(.2,.9,.3,1)}
+@keyframes slideIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.detail h3{margin:0 0 9px;font-size:18px;color:var(--green)}
+.detail.key{border-color:var(--gold)}
+.detail.key h3{color:var(--gold)}
+.detail p{margin:0 0 9px;font-size:14.5px}
+.detail p:last-child{margin-bottom:0}
+.hint{text-align:center;font-size:13px;color:var(--muted);margin:14px 0 0}
+
+/* ---------- popup ---------- */
+.pop{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:18px}
+.pop.open{display:flex}
+.pop .scrim{position:absolute;inset:0;background:rgba(10,18,14,.6);backdrop-filter:blur(3px);animation:fade .25s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.pop .box{position:relative;background:var(--surface);border:1px solid var(--rule);border-radius:16px;max-width:460px;width:100%;max-height:82vh;overflow:auto;padding:24px 22px 22px;
+  animation:jump .34s cubic-bezier(.2,1.4,.4,1)}
+@keyframes jump{from{opacity:0;transform:scale(.86) translateY(14px)}to{opacity:1;transform:none}}
+.pop .box .ic{width:44px;height:44px;border-radius:12px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;margin-bottom:14px}
+.pop .box h3{margin:0 0 10px;font-size:20px;color:var(--green);padding-right:34px}
+.pop .box p{margin:0 0 11px;font-size:14.5px}
+.pop .box p:last-of-type{margin-bottom:0}
+.pop .box ul{margin:0;padding-left:19px;font-size:14.5px}
+.pop .box li{margin-bottom:7px}
+.pop .box li:last-child{margin-bottom:0}
+.pop .x{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.pop .note{margin-top:14px;font-size:12.5px;color:var(--muted);border-left:2px solid var(--gold);padding-left:10px}
+
+/* ---------- nơi hỗ trợ ---------- */
+.places{display:grid;grid-template-columns:1fr;gap:10px}
+.place{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:15px 16px}
+.place b{display:block;font-size:15.5px;margin-bottom:3px;color:var(--green)}
+.place span{font-size:14px;color:var(--muted)}
+
+/* ---------- cảnh báo ---------- */
+.warn{background:var(--red-soft);border:1px solid var(--red);border-radius:14px;padding:22px 20px;text-align:center;position:relative;overflow:hidden}
+.warn .mark{width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;margin:0 auto 14px;font-size:28px;font-weight:700;font-family:var(--serif);
+  animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(122,47,53,.45)}70%{box-shadow:0 0 0 16px rgba(122,47,53,0)}}
+.warn h3{margin:0 0 10px;color:var(--red);font-size:19px}
+.warn p{margin:0 0 10px;font-size:15px}
+.warn p:last-child{margin-bottom:0}
+.warn .big{font-weight:700;font-size:17px;color:var(--red)}
+
+/* ---------- số liệu lực lượng ---------- */
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px}
+.num{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:14px}
+.num .n{font-family:var(--serif);font-weight:700;font-size:28px;line-height:1;color:var(--green);font-variant-numeric:tabular-nums}
+.num .l{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.35}
+
+/* ---------- motto ---------- */
+.motto{text-align:center;padding:26px 20px;background:var(--green);color:#fff;border-radius:14px}
+.motto p{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(17px,4.6vw,22px);line-height:1.35}
+.motto small{display:block;margin-top:10px;font-family:var(--sans);font-weight:500;font-size:13px;opacity:.85}
+
+/* ---------- checklist nội bộ ---------- */
+.todo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.todo li{background:var(--surface);border:1px solid var(--rule);border-radius:11px;padding:14px 16px;font-size:14.5px;display:flex;gap:12px;align-items:flex-start}
+.todo .k{flex:none;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:8px}
+.todo b{color:var(--green)}
+
+.panel[hidden]{display:none}
+footer{border-top:1px solid var(--rule);margin-top:36px;padding:22px 0 42px;font-size:12.5px;color:var(--muted);line-height:1.7}
+footer p{margin:0 0 9px}
+</style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <p class="unit">Công an tỉnh Gia Lai</p>
+  <span class="badge"><span class="dot"></span><span id="status">Đang triển khai</span></span>
+  <h1>Chiến dịch<span class="q">“15 ngày, đêm”</span></h1>
+  <p class="tag">Hỗ trợ Nhân dân tích hợp giấy tờ, tài khoản trên ứng dụng VNeID</p>
+  <p class="when">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 9.5h17M8 3.5V6M16 3.5V6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span><b>28/11</b> → <b>12/12/2026</b></span></p>
+
+  <div class="cd">
+    <div class="n" id="cdn">–</div>
+    <div class="l" id="cdl">ngày còn lại của Chiến dịch</div>
+  </div>
+
+  <div class="phases" aria-label="Tiến trình Chiến dịch">
+    <div class="ph" data-from="2026-11-28" data-to="2026-11-30"><b>03 ngày đầu</b><span>Rà soát, phân loại, ra quân</span></div>
+    <div class="ph" data-from="2026-12-01" data-to="2026-12-09"><b>09 ngày tiếp theo</b><span>Tuyên truyền, vận động, hỗ trợ trực tiếp</span></div>
+    <div class="ph" data-from="2026-12-10" data-to="2026-12-12"><b>03 ngày cuối</b><span>Xử lý trường hợp còn tồn</span></div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Chọn nội dung">
+  <div class="inner" role="tablist">
+    <button class="tab" role="tab" id="t-dan" aria-controls="p-dan" aria-selected="true">Dành cho Nhân dân</button>
+    <button class="tab" role="tab" id="t-luc" aria-controls="p-luc" aria-selected="false">Dành cho lực lượng</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ================= NHÂN DÂN ================= -->
+<div class="panel" id="p-dan" role="tabpanel" aria-labelledby="t-dan">
+
+<section class="wrap">
+  <h2 class="rv">Chiến dịch làm gì cho bạn?</h2>
+  <p class="sub rv">Miễn phí. Có cán bộ hướng dẫn trực tiếp.</p>
+  <div class="jobs">
+    <div class="job star rv">
+      <div class="ic" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 10h19" stroke="currentColor" stroke-width="1.8"/><path d="M6 14.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+      <div><h3>Tích hợp tài khoản thanh toán<span class="pin">trọng tâm</span></h3><p>Gắn tài khoản ngân hàng của bạn vào VNeID để thanh toán phí, lệ phí dịch vụ công ngay trên ứng dụng.</p></div>
+    </div>
+    <div class="job star rv">
+      <div class="ic" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7.5-4.6-7.5-10A4.5 4.5 0 0112 8.2 4.5 4.5 0 0119.5 11c0 5.4-7.5 10-7.5 10z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+      <div><h3>Liên kết tài khoản an sinh xã hội<span class="pin">trọng tâm</span></h3><p>Nhận trợ cấp, tiền an sinh xã hội không dùng tiền mặt — đúng người, kịp thời, không qua trung gian.</p></div>
+    </div>
+    <div class="job rv">
+      <div class="ic" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M5 7h14M5 12h14M5 17h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+      <div><h3>Tích hợp giấy tờ, cập nhật thông tin</h3><p>Đưa các giấy tờ thường dùng lên VNeID và cập nhật thông tin cơ bản của bạn.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="rv">5 loại giấy tờ cơ bản</h2>
+  <p class="sub rv">Chạm vào từng biểu tượng để xem đó là gì. Hai ô viền vàng chính là trọng tâm của Chiến dịch.</p>
+
+  <div class="hub rv" id="hub">
+    <svg class="spokes" id="spokes" aria-hidden="true"></svg>
+    <div class="core" id="core">
+      <span class="ring" aria-hidden="true"></span>
+      <b id="core-t">VNeID<br>mức 2</b>
+      <span id="core-s">Chạm biểu tượng quanh đây</span>
+    </div>
+  </div>
+  <div id="detail"></div>
+
+  <p class="cite rv" style="margin-top:18px">Phụ lục I “Danh mục giấy tờ, thông tin thiết yếu của công dân tích hợp, cập nhật trên ứng dụng định danh quốc gia”, kèm theo Nghị quyết số 66.22/2026/NQ-CP ngày 09/7/2026 của Chính phủ. Phụ lục I có 12 dòng; 05 dòng đầu được ghi chú <b>“Cơ bản”</b> — đó chính là 05 loại trên.</p>
+</section>
+
+<section class="wrap">
+  <h2 class="rv">Đủ 5 loại thì được gì?</h2>
+  <p class="sub rv">Được miễn, giảm phí, lệ phí khi làm thủ tục hành chính trên môi trường số.</p>
+  <div class="nums">
+    <div class="num rv"><div class="n" data-to="10">0</div><div class="l">nhóm phí, lệ phí được <b>miễn</b> (Phụ lục II)</div></div>
+    <div class="num rv"><div class="n" data-to="3">0</div><div class="l">nhóm phí, lệ phí được <b>giảm</b> (Phụ lục III)</div></div>
+    <div class="num rv"><div class="n" data-to="100" data-suf="%">0</div><div class="l">lệ phí trước bạ <b>xe mô tô</b> được giảm</div></div>
+  </div>
+  <div class="grid rv" id="g-loi" style="margin-top:12px"></div>
+
+  <div class="warn rv" style="margin-top:16px;text-align:left">
+    <h3>Đừng hiểu nhầm</h3>
+    <p>Đủ 05 loại cơ bản <b>chưa đủ để được miễn, giảm mọi thủ tục</b>. Điều 5 quy định phải <b>đồng thời</b> thực hiện thủ tục hành chính đáp ứng điều kiện tại Phụ lục II và Phụ lục III.</p>
+    <p>Phụ lục I còn <b>07 loại giấy tờ khác</b>, tích hợp tương ứng với thành phần hồ sơ của từng thủ tục: giấy phép lái xe; chứng nhận đăng ký xe; thông tin văn bằng, chứng chỉ; giấy chứng nhận quyền sử dụng đất; thông tin lý lịch tư pháp; mã số thuế cá nhân; giấy đăng ký kết hôn.</p>
+    <p>Ví dụ: muốn giảm lệ phí trước bạ <b>nhà, đất</b> thì phải tích hợp thêm <b>mã số thuế cá nhân</b> và <b>thông tin quyền sử dụng đất, quyền sở hữu tài sản của bên chuyển nhượng</b>; với <b>xe</b> thì cần mã số thuế cá nhân và <b>thông tin đăng ký xe</b>.</p>
+    <p>Gần như mọi ưu đãi đều kèm điều kiện <b>nộp hồ sơ, khai và nộp phí bằng phương thức điện tử</b> hoặc qua dịch vụ công trực tuyến.</p>
+  </div>
+
+  <p class="cite rv">Nghị quyết số 66.22/2026/NQ-CP ngày 09/7/2026 của Chính phủ về phát triển công dân số (Điều 5, Phụ lục I, II, III), đăng Công báo số 430 ngày 23/7/2026. Hiệu lực thi hành <b>từ 15/8/2026 đến ngày 28/02/2027</b>. Đối tượng: công dân Việt Nam có tài khoản định danh điện tử <b>mức độ 2</b>.</p>
+</section>
+
+<section class="wrap">
+  <h2 class="rv">Làm thế nào?</h2>
+  <p class="sub rv">Theo hướng dẫn của Cục Cảnh sát quản lý hành chính về trật tự xã hội (C06 – Bộ Công an) ngày 11/8/2026.</p>
+
+  <h3 class="step-h rv">A. Tích hợp tài khoản thanh toán</h3>
+  <ol class="steps">
+    <li class="rv"><b>Mở màn hình chức năng</b><span>Đăng nhập VNeID. Tại màn hình trang chủ tài khoản định danh điện tử mức 2, nhấn <b>“Ví giấy tờ”</b> → <b>“Tích hợp giấy tờ”</b> → <b>“Tạo mới yêu cầu”</b> → chọn loại thông tin <b>“Thông tin tài khoản”</b>.</span></li>
+    <li class="rv"><b>Nhập thông tin</b><span>Chọn <b>Nhà cung cấp</b>; nhập <b>số tài khoản / thẻ / ví</b>; tích vào ô <b>“Tôi xác nhận các thông tin ở trên là đúng”</b>.</span></li>
+    <li class="rv"><b>Gửi yêu cầu</b><span>Nhấn <b>“Gửi yêu cầu”</b>. Hệ thống gửi thông tin đi tra cứu; tra cứu thành công sẽ hiển thị kết quả phê duyệt trên ứng dụng VNeID.</span></li>
+  </ol>
+
+  <h3 class="step-h rv">B. Liên kết tài khoản hưởng an sinh xã hội</h3>
+  <ol class="steps">
+    <li class="rv"><b>Chọn tài khoản liên kết</b><span><b>Cách 1:</b> tại màn hình <b>“Tài khoản thanh toán”</b>, nhấn <b>“Chọn làm tài khoản hưởng an sinh xã hội”</b>.<br><b>Cách 2:</b> nhấn nút tùy chỉnh thông tin → <b>“Liên kết tài khoản hưởng an sinh xã hội”</b>.</span></li>
+    <li class="rv"><b>Xác thực</b><span>Xác thực bằng <b>passcode</b> hoặc <b>vân tay / khuôn mặt</b>, tùy cấu hình trên thiết bị của bạn. Tài khoản vừa chọn sẽ được đánh dấu là <b>“Tài khoản hưởng an sinh xã hội”</b>.</span></li>
+  </ol>
+  <p class="cite rv">Điều kiện: công dân Việt Nam có tài khoản định danh điện tử <b>mức độ 2 đang hoạt động</b>. Có thể liên kết tài khoản thanh toán, ví điện tử, thẻ ngân hàng hoặc tài khoản tiền di động.</p>
+</section>
+
+<section class="wrap">
+  <h2 class="rv">Ai được hỗ trợ, hỗ trợ ở đâu?</h2>
+  <div class="places">
+    <div class="place rv"><b>Ai</b><span>Công dân từ đủ 15 tuổi đã được cấp tài khoản định danh điện tử mức độ 2. Ưu tiên người cao tuổi, người bệnh, người khuyết tật, người ít có điều kiện tiếp cận công nghệ và bà con vùng sâu, vùng xa.</span></div>
+    <div class="place rv"><b>Ở đâu</b><span>Các điểm hỗ trợ đặt tại khu dân cư, nhà văn hóa, nhà sinh hoạt cộng đồng. Công an xã, phường thông báo cụ thể thời gian, địa điểm để bà con biết và tham gia.</span></div>
+    <div class="place rv"><b>Không đi được thì sao?</b><span>Lực lượng chủ động đến tận nhà hoặc địa điểm thuận lợi để hướng dẫn, hỗ trợ.</span></div>
+    <div class="place rv"><b>Ai hướng dẫn</b><span>Cán bộ, chiến sĩ Công an xã, phường cùng đoàn viên, thanh niên, hội viên phụ nữ; phối hợp nhân viên ngân hàng, Đoàn Thanh niên, Hội Liên hiệp Phụ nữ và Tổ công nghệ số cộng đồng.</span></div>
+    <div class="place rv"><b>Học sinh</b><span>Mô hình “Mỗi học sinh, một công dân số”: học sinh từ đủ 15 tuổi đã có định danh mức độ 2 và có điện thoại thông minh được hướng dẫn ngay tại trường.</span></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="warn rv">
+    <div class="mark" aria-hidden="true">!</div>
+    <h3>Cảnh giác lừa đảo</h3>
+    <p class="big">Cán bộ Công an TUYỆT ĐỐI KHÔNG yêu cầu bạn cung cấp mật khẩu, mã OTP hay thông tin bảo mật tài khoản ngân hàng.</p>
+    <p>Ai hỏi những thông tin đó — dù xưng là công an, ngân hàng hay cán bộ hỗ trợ — đều là lừa đảo. Hãy từ chối và báo ngay cho Công an xã, phường.</p>
+    <p>Chỉ thao tác tại điểm hỗ trợ do Công an xã, phường thông báo, hoặc tự làm trên ứng dụng VNeID chính thức.</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="motto rv">
+    <p>“Nắm từng địa bàn – rà từng trường hợp – hỗ trợ từng người dân”</p>
+    <small>Triển khai đồng bộ trên địa bàn 135 xã, phường</small>
+  </div>
+</section>
+
+</div>
+
+<!-- ================= LỰC LƯỢNG ================= -->
+<div class="panel" id="p-luc" role="tabpanel" aria-labelledby="t-luc" hidden>
+
+<section class="wrap">
+  <h2 class="rv">Chỉ tiêu và lực lượng</h2>
+  <p class="sub rv">Theo Công văn 14375/CAT-PX03 ngày 27/11/2026 của Công an tỉnh.</p>
+  <div class="nums">
+    <div class="num rv"><div class="n" data-to="80" data-suf="%">0</div><div class="l">Tối thiểu công dân từ đủ 15 tuổi đã có định danh mức 2 thực hiện tích hợp, liên kết</div></div>
+    <div class="num rv"><div class="n" data-to="100" data-suf="%">0</div><div class="l">Rà soát, phân loại trường hợp chưa tích hợp, chưa liên kết</div></div>
+    <div class="num rv"><div class="n" data-to="133">0</div><div class="l">Đội Thanh niên xung kích Vì Nhân dân phục vụ</div></div>
+    <div class="num rv"><div class="n" data-to="94">0</div><div class="l">Hội, Chi hội Phụ nữ Công an các đơn vị, địa phương</div></div>
+    <div class="num rv"><div class="n" data-to="5">0</div><div class="l">Tổ công tác tăng cường, 50 đồng chí</div></div>
+    <div class="num rv"><div class="n" data-to="135">0</div><div class="l">Xã, phường triển khai đồng bộ</div></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="rv">05 địa phương trọng điểm</h2>
+  <p class="sub rv">Mỗi Tổ công tác 10 đồng chí thuộc lực lượng công nghệ số Công an tỉnh.</p>
+  <div class="places">
+    <div class="place rv"><b>Tổ công tác số 01</b><span>Hỗ trợ Công an phường Quy Nhơn Đông</span></div>
+    <div class="place rv"><b>Tổ công tác số 02</b><span>Hỗ trợ Công an phường Quy Nhơn Bắc</span></div>
+    <div class="place rv"><b>Tổ công tác số 03</b><span>Hỗ trợ Công an phường Quy Nhơn Tây</span></div>
+    <div class="place rv"><b>Tổ công tác số 04</b><span>Hỗ trợ Công an phường Quy Nhơn</span></div>
+    <div class="place rv"><b>Tổ công tác số 05</b><span>Hỗ trợ Công an xã Tuy Phước</span></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="rv">Việc phải làm</h2>
+  <ul class="todo">
+    <li class="rv"><span class="k"></span><span><b>Rà soát, phân loại 100%</b> công dân từ đủ 15 tuổi đã có định danh mức 2 nhưng chưa tích hợp tài khoản thanh toán, chưa liên kết tài khoản an sinh xã hội — rõ họ tên, địa chỉ, tình trạng và nguyên nhân.</span></li>
+    <li class="rv"><span class="k"></span><span>Phân loại cụ thể: chưa tiếp cận được, đã tuyên truyền nhưng chưa thực hiện, thường xuyên vắng mặt, người cao tuổi, người ốm đau, khuyết tật, vùng sâu vùng xa, khó khăn về thiết bị, thao tác, kỹ thuật. <b>Không để có tên trong danh sách nhưng không xác định được nguyên nhân.</b></span></li>
+    <li class="rv"><span class="k"></span><span>Xây dựng phương án đến <b>từng thôn, làng, tổ dân phố</b>; phân công cán bộ, đoàn viên, hội viên phụ trách từng địa bàn, gắn chỉ tiêu và tiến độ hằng ngày. <b>Không bố trí lực lượng dàn trải, hình thức.</b></span></li>
+    <li class="rv"><span class="k"></span><span>Tổ chức điểm hỗ trợ tại khu dân cư, nhà văn hóa, nhà sinh hoạt cộng đồng; <b>thông báo cụ thể thời gian, địa điểm</b> để Nhân dân biết, tham gia. Trường hợp không thể đến điểm hỗ trợ thì bố trí lực lượng đến tận nhà.</span></li>
+    <li class="rv"><span class="k"></span><span>Lồng ghép <b>“Ngày thứ Bảy tình nguyện”</b>, <b>“Ngày Chủ nhật cùng Công an xã, phường”</b>, lấy kết quả hỗ trợ Nhân dân làm nội dung trọng tâm.</span></li>
+    <li class="rv"><span class="k"></span><span>Chấp hành nghiêm Điều lệnh Công an nhân dân, giữ gìn lễ tiết, tác phong; bảo đảm an toàn thông tin, bảo vệ dữ liệu cá nhân. <b>Tuyệt đối không yêu cầu người dân cung cấp mật khẩu, mã OTP hoặc thông tin bảo mật tài khoản ngân hàng.</b></span></li>
+    <li class="rv"><span class="k"></span><span><b>Báo cáo:</b> cập nhật kết quả về Công an tỉnh qua Phòng PC06 <b>trước 15h00 hằng ngày</b>; báo cáo bằng văn bản định kỳ vào <b>thứ Ba hằng tuần</b>. Gửi Phòng PX03 (qua Ban Thanh niên) kết quả huy động lực lượng.</span></li>
+  </ul>
+</section>
+
+<section class="wrap">
+  <div class="motto rv">
+    <p>“Ba nhất: Kỷ luật nhất – Trung thành nhất – Gần dân nhất”</p>
+    <small>Gắn kết quả Chiến dịch với đánh giá công tác Đoàn, Hội năm 2026</small>
+  </div>
+</section>
+
+</div>
+
+</main>
+
+<!-- popup -->
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-h">
+  <div class="scrim" data-close></div>
+  <div class="box">
+    <button class="x" type="button" data-close aria-label="Đóng">✕</button>
+    <div class="ic" id="pop-ic" aria-hidden="true"></div>
+    <h3 id="pop-h"></h3>
+    <div id="pop-b"></div>
+  </div>
+</div>
+
+<footer class="wrap">
+  <p><b>Căn cứ:</b> Công văn 14375/CAT-PX03 ngày 27/11/2026 của Công an tỉnh Gia Lai về phát huy vai trò xung kích của đoàn viên, hội viên trong triển khai Chiến dịch “15 ngày, đêm” hỗ trợ Nhân dân tích hợp giấy tờ, tài khoản trên ứng dụng VNeID; Kế hoạch 422/KH-UBND ngày 26/10/2026 của UBND tỉnh; Công văn 9702/C06-TTDLDC ngày 30/10/2026 của Cục C06; Công văn 13329/CAT-PC06 ngày 05/11/2026 của Giám đốc Công an tỉnh.</p>
+  <p><b>Nguồn phần 05 loại giấy tờ và ưu đãi phí:</b> nguyên văn Nghị quyết số 66.22/2026/NQ-CP ngày 09/7/2026 của Chính phủ về phát triển công dân số, bản đăng Công báo số 430 ngày 23/7/2026. Nghị quyết cũng lấy <b>ngày 15/10 hằng năm là Ngày Công dân số Việt Nam</b>.<br><b>Nguồn phần các bước thao tác:</b> hướng dẫn của Cục Cảnh sát quản lý hành chính về trật tự xã hội (C06 – Bộ Công an) ngày 11/8/2026, đăng trên Báo Nhân Dân và Báo Đại biểu Nhân dân.</p>
+  <p>Giao diện ứng dụng VNeID có thể thay đổi theo phiên bản. Khi trích dẫn trong văn bản chính thức, đối chiếu với văn bản gốc và hướng dẫn hiện hành.</p>
+  <p><a href="index.html">← Tủ tài liệu số</a> · <a href="ly-lich-tu-phap.html">Hỏi đáp lý lịch tư pháp →</a></p>
+</footer>
+
+<script>
+/* ---------------- dữ liệu ---------------- */
+const IC = {
+  wallet:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 10h19" stroke="currentColor" stroke-width="1.8"/></svg>',
+  heart:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7.5-4.6-7.5-10A4.5 4.5 0 0112 8.2 4.5 4.5 0 0119.5 11c0 5.4-7.5 10-7.5 10z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  bolt:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  shield:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 3l8 3v6c0 5-3.4 8.2-8 9.5C7.4 20.2 4 17 4 12V6l8-3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  bag:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="7.5" width="17" height="13" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 7.5V6a3.5 3.5 0 017 0v1.5" stroke="currentColor" stroke-width="1.8"/></svg>',
+  cross:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  car:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4 16v3M20 16v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="2.5" y="10" width="19" height="6" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M5 10l1.6-4.2A2 2 0 018.5 4.5h7a2 2 0 011.9 1.3L19 10" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  id:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="11" r="2.2" stroke="currentColor" stroke-width="1.8"/><path d="M14 9.5h4M14 13h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  doc:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M6 2.5h8l4.5 4.5v14.5H6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2.5V7h4.5M9 12h6M9 16h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  home:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M3 10l9-6 9 6v10a1 1 0 01-1 1H4a1 1 0 01-1-1V10z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  globe:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18-2.5-2.6-2.5-15.4 0-18z" stroke="currentColor" stroke-width="1.8"/></svg>',
+  scale:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 4v16M7 20h10M5 8h14l-3 6H8L5 8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  health:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><rect x="4.5" y="3" width="15" height="18" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 9v6M9 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  phone:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  clock:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5.2l3.2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+};
+
+const LOI = [
+ {i:"bolt", gold:true, t:"Miễn lệ phí nhiều thủ tục thiết yếu",
+  b:["Phụ lục II miễn phí, lệ phí ở <b>10 nhóm</b> phí, lệ phí thiết yếu, có tần suất giao dịch cao.",
+     "Một số thủ tục có tên trong danh mục: <b>cấp đổi giấy phép lái xe</b> (3.000347), <b>cấp lại giấy phép lái xe</b> (3.000348), <b>đăng ký xe tạm thời</b> (1.013086), <b>đăng ký thường trú</b> (1.004222), <b>đăng ký, gia hạn tạm trú</b> (1.004194), <b>tách hộ</b> (1.010038), <b>đăng ký lại kết hôn</b> (1.004746), <b>đăng ký khai sinh cho người đã có hồ sơ, giấy tờ cá nhân</b> (1.004772).",
+     "Danh mục còn có lệ phí cấp thẻ căn cước, lệ phí cấp hộ chiếu, phí lý lịch tư pháp, lệ phí cấp thẻ ABTC và một số khoản khác."],
+  n:"Phụ lục II Nghị quyết 66.22/2026/NQ-CP."},
+ {i:"car", gold:true, t:"Xe mô tô: giảm 100% lệ phí trước bạ",
+  b:["<b>Giảm 100%</b> mức thu lệ phí trước bạ đối với xe mô tô khi đăng ký quyền sở hữu.",
+     "Chỉ áp dụng <b>01 lần duy nhất trong 1 năm</b>, mức giảm <b>tối đa không quá 05 lần mức lương cơ sở</b> tại thời điểm kê khai lệ phí trước bạ."],
+  n:"Phụ lục III Nghị quyết 66.22/2026/NQ-CP."},
+ {i:"car", t:"Ô tô giảm 50%, nhà đất giảm 10%",
+  b:["<b>Ô tô:</b> giảm 50% lệ phí trước bạ khi đăng ký quyền sở hữu.",
+     "<b>Nhà, đất:</b> giảm 10% lệ phí trước bạ đối với nhà, đất nhận chuyển nhượng khi đăng ký quyền sở hữu, quyền sử dụng.",
+     "Cả hai đều chỉ áp dụng <b>01 lần duy nhất trong 1 năm</b>, mức giảm tối đa không quá <b>05 lần mức lương cơ sở</b>.",
+     "Điều kiện: khai và nộp lệ phí trước bạ <b>bằng phương thức điện tử</b> theo hướng dẫn của cơ quan thuế."],
+  n:"Phụ lục III Nghị quyết 66.22/2026/NQ-CP."},
+ {i:"shield", t:"Thẩm duyệt PCCC: giảm 50%",
+  b:["Phí thẩm định phê duyệt thiết kế phòng cháy và chữa cháy (1.009896): mức thu thông thường tối thiểu 500.000 đồng/dự án, tối đa 150.000.000 đồng/dự án.",
+     "<b>Giảm 50%</b> — tương đương tối thiểu 250.000 đồng/dự án, tối đa <b>75.000.000 đồng/dự án</b>.",
+     "Điều kiện: đăng ký thẩm duyệt <b>qua dịch vụ công trực tuyến</b>."],
+  n:"Phụ lục III Nghị quyết 66.22/2026/NQ-CP."},
+ {i:"doc", t:"Giao dịch bảo đảm: giảm 50%",
+  b:["Phí đăng ký giao dịch bảo đảm giảm 50%: đăng ký lần đầu <b>80.000 → 40.000 đồng/hồ sơ</b>; đăng ký thay đổi <b>60.000 → 30.000</b>; thông báo xử lý tài sản <b>30.000 → 15.000</b>; xóa đăng ký <b>20.000 → 10.000</b>; cấp bản sao văn bản chứng nhận <b>25.000 → 12.500 đồng/trường hợp</b>."],
+  n:"Phụ lục III Nghị quyết 66.22/2026/NQ-CP."},
+ {i:"heart", t:"Nhóm ưu tiên hưởng mức cao nhất",
+  b:["<b>Người cao tuổi, người khuyết tật, đồng bào dân tộc thiểu số</b> hoặc đối tượng khác được hưởng chính sách khuyến khích khác theo quy định của pháp luật thì <b>được áp dụng mức ưu đãi cao nhất</b>."],
+  n:"Khoản 2 Điều 5 Nghị quyết 66.22/2026/NQ-CP."},
+ {i:"clock", t:"Hạn chót 28/02/2027",
+  b:["Nghị quyết có hiệu lực thi hành <b>từ ngày 15/8/2026 đến ngày 28/02/2027</b>.",
+     "Tích hợp sớm thì sớm được hưởng — và Chiến dịch này đang có cán bộ hướng dẫn trực tiếp, miễn phí."],
+  n:"Điều 10 Nghị quyết 66.22/2026/NQ-CP."},
+ {i:"id", t:"Mức ưu đãi hiện trên ứng dụng",
+  b:["Mức độ được hưởng chính sách <b>hiển thị trên ứng dụng định danh quốc gia</b> gắn với tài khoản định danh điện tử của bạn.",
+     "Hệ thống chia sẻ thông tin này cho <b>Cổng Dịch vụ công Quốc gia</b> và các hệ thống giải quyết thủ tục hành chính <b>theo yêu cầu của chính bạn</b>, để làm căn cứ áp dụng ưu đãi."],
+  n:"Khoản 3 Điều 5 Nghị quyết 66.22/2026/NQ-CP."},
+ {i:"globe", t:"Không bị ép lên môi trường số",
+  b:["Việc áp dụng các chính sách khuyến khích <b>không làm hạn chế quyền, lợi ích hợp pháp của công dân</b> trong việc lựa chọn phương thức tiếp cận, thực hiện thủ tục hành chính, dịch vụ công theo quy định của pháp luật."],
+  n:"Khoản 4 Điều 5 Nghị quyết 66.22/2026/NQ-CP."}
+];
+
+const GIAY = [
+ {i:"doc", s:"Giấy<br>khai sinh", t:"Giấy khai sinh",
+  b:["Bộ, ngành quản lý việc cấp: <b>Bộ Tư pháp</b> — lĩnh vực hộ tịch.",
+     "Xếp loại <b>“Cơ bản”</b> trong Phụ lục I, tức là một trong 05 loại bắt buộc phải tích hợp để được hưởng chính sách miễn, giảm phí."]},
+ {i:"wallet", gold:true, s:"Tài khoản<br>thanh toán", t:"Thông tin Thẻ ngân hàng / Tài khoản thanh toán / Ví điện tử / Tài khoản Tiền di động",
+  b:["<b>Trọng tâm của Chiến dịch.</b> Bộ, ngành quản lý: <b>Ngân hàng Nhà nước Việt Nam</b> — lĩnh vực ngân hàng.",
+     "Đây là tên đầy đủ trong Phụ lục I: bạn có thể tích hợp <b>thẻ ngân hàng, tài khoản thanh toán, ví điện tử hoặc tài khoản tiền di động</b> — không nhất thiết phải là tài khoản ngân hàng.",
+     "Tại điểm hỗ trợ có nhân viên ngân hàng phối hợp <b>mở tài khoản cho người chưa có</b> và đủ điều kiện."]},
+ {i:"heart", gold:true, s:"Tài khoản<br>an sinh", t:"Thông tin Tài khoản an sinh xã hội",
+  b:["<b>Trọng tâm của Chiến dịch.</b> Bộ, ngành quản lý: <b>Bộ Công an</b> — lĩnh vực an sinh xã hội.",
+     "Chọn một tài khoản thanh toán đã tích hợp làm <b>tài khoản hưởng an sinh xã hội</b>, để nhận trợ cấp, tiền chính sách qua tài khoản.",
+     "Đổi sang tài khoản khác lúc nào cũng được: chọn tài khoản khác trong danh sách rồi làm lại thao tác liên kết."]},
+ {i:"phone", s:"Số thuê bao<br>di động", t:"Thông tin Số thuê bao di động",
+  b:["Bộ, ngành quản lý: <b>Bộ Khoa học và Công nghệ</b> — lĩnh vực viễn thông, công nghệ.",
+     "Xếp loại <b>“Cơ bản”</b> trong Phụ lục I."]},
+ {i:"health", s:"Sổ sức khoẻ<br>điện tử", t:"Sổ sức khoẻ điện tử",
+  b:["Bộ, ngành quản lý: <b>Bộ Y tế</b> — lĩnh vực khám bệnh, chữa bệnh.",
+     "Xếp loại <b>“Cơ bản”</b> trong Phụ lục I."]}
+];
+
+/* ---------------- lưới + popup ---------------- */
+function buildGrid(el, data){
+  data.forEach((d,idx) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "tile rv" + (d.gold ? " gold" : "");
+    b.style.transitionDelay = Math.min(idx,8)*40 + "ms";
+    b.innerHTML = '<span class="ic">'+IC[d.i]+'</span><b>'+d.t+'</b><span class="more">Xem chi tiết</span>';
+    b.onclick = () => openPop(d);
+    el.appendChild(b);
+  });
+}
+
+const pop = document.getElementById("pop");
+let lastFocus = null;
+
+function openPop(d){
+  lastFocus = document.activeElement;
+  document.getElementById("pop-ic").innerHTML = IC[d.i];
+  document.getElementById("pop-h").textContent = d.t;
+  const body = document.getElementById("pop-b");
+  body.innerHTML = d.b.map(p => "<p>"+p+"</p>").join("")
+    + (d.n ? '<p class="note">Căn cứ: '+d.n+'</p>' : "");
+  pop.classList.add("open");
+  document.body.style.overflow = "hidden";
+  pop.querySelector(".x").focus();
+}
+function closePop(){
+  pop.classList.remove("open");
+  document.body.style.overflow = "";
+  if(lastFocus) lastFocus.focus();
+}
+pop.addEventListener("click", e => { if(e.target.hasAttribute("data-close")) closePop(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape" && pop.classList.contains("open")) closePop(); });
+
+buildGrid(document.getElementById("g-loi"), LOI);
+
+/* ---------------- sơ đồ tỏa tròn ---------------- */
+const hub = document.getElementById("hub");
+const spokes = document.getElementById("spokes");
+const detail = document.getElementById("detail");
+const coreT = document.getElementById("core-t"), coreS = document.getElementById("core-s");
+const NODES = [];
+
+GIAY.forEach((d,i) => {
+  const a = (-90 + i*(360/GIAY.length)) * Math.PI/180;
+  // bán kính theo % cạnh ô vuông, chừa chỗ cho nhãn
+  const R = 37;
+  const x = 50 + R*Math.cos(a), y = 50 + R*Math.sin(a);
+
+  const line = document.createElementNS("http://www.w3.org/2000/svg","line");
+  line.setAttribute("x1","50%"); line.setAttribute("y1","50%");
+  line.setAttribute("x2", x+"%"); line.setAttribute("y2", y+"%");
+  line.style.setProperty("--i", i);
+  spokes.appendChild(line);
+
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "node" + (d.gold ? " key" : "");
+  b.style.left = x+"%"; b.style.top = y+"%";
+  b.style.animationDelay = (240 + i*55) + "ms";
+  b.innerHTML = '<span class="bub">'+IC[d.i]+'</span><em>'+d.s+'</em>';
+  b.setAttribute("aria-label", d.t);
+  b.onclick = () => pick(i);
+  hub.appendChild(b);
+  NODES.push({el:b, line, d});
+});
+
+// độ dài nét vẽ cho hiệu ứng kẻ nối
+requestAnimationFrame(() => {
+  NODES.forEach(n => n.line.style.setProperty("--len", n.line.getTotalLength() || 200));
+});
+
+let picked = -1;
+function pick(i){
+  if(i === picked){           // chạm lại để đóng
+    picked = -1;
+    NODES.forEach(n => { n.el.classList.remove("sel"); n.line.classList.remove("on"); });
+    coreT.textContent = "VNeID";
+    coreS.textContent = "Chạm biểu tượng quanh đây";
+    detail.innerHTML = "";
+    return;
+  }
+  const d = GIAY[i];
+  NODES.forEach((n,j) => {
+    n.el.classList.toggle("sel", j === i);
+    n.line.classList.toggle("on", j === i);
+  });
+  picked = i;
+  coreT.innerHTML = d.s;
+  coreS.textContent = d.gold ? "Trọng tâm Chiến dịch" : "Tích hợp trên VNeID";
+  detail.innerHTML = '<div class="detail'+(d.gold ? " key" : "")+'"><h3>'+d.t+'</h3>'
+    + d.b.map(p => "<p>"+p+"</p>").join("") + '</div>';
+}
+
+/* ---------------- tabs ---------------- */
+const tabs = [["t-dan","p-dan"],["t-luc","p-luc"]];
+for(const [tid,pid] of tabs){
+  document.getElementById(tid).onclick = () => {
+    for(const [t,p] of tabs){
+      const on = t === tid;
+      document.getElementById(t).setAttribute("aria-selected", String(on));
+      document.getElementById(p).hidden = !on;
+    }
+    document.getElementById(pid).querySelectorAll(".rv").forEach(el => io.observe(el));
+    window.scrollTo({top: document.querySelector(".tabs").offsetTop - 4, behavior:"smooth"});
+  };
+}
+
+/* ---------------- đếm ngược + tiến trình ---------------- */
+const START = new Date("2026-11-28T00:00:00+07:00");
+const END   = new Date("2026-12-12T23:59:59+07:00");
+function today(){
+  // ngày hiện tại theo giờ Việt Nam
+  const now = new Date();
+  return new Date(now.toLocaleString("en-US", {timeZone:"Asia/Ho_Chi_Minh"}));
+}
+(function tick(){
+  const t = today();
+  const n = document.getElementById("cdn"), l = document.getElementById("cdl"), st = document.getElementById("status");
+  if(t < START){
+    const d = Math.ceil((START - t)/86400000);
+    n.textContent = d; l.textContent = "ngày nữa Chiến dịch bắt đầu"; st.textContent = "Sắp bắt đầu";
+  } else if(t > END){
+    n.textContent = "✓"; l.textContent = "Chiến dịch đã kết thúc ngày 12/12/2026"; st.textContent = "Đã kết thúc";
+  } else {
+    const d = Math.ceil((END - t)/86400000);
+    n.textContent = d;
+    l.textContent = d <= 3 ? "ngày cuối — tập trung xử lý trường hợp còn tồn" : "ngày còn lại của Chiến dịch";
+    st.textContent = "Đang triển khai";
+  }
+  document.querySelectorAll(".ph").forEach(ph => {
+    const from = new Date(ph.dataset.from + "T00:00:00+07:00");
+    const to   = new Date(ph.dataset.to + "T23:59:59+07:00");
+    if(t > to) ph.classList.add("done");
+    else if(t >= from){
+      ph.classList.add("now");
+      const pin = document.createElement("span");
+      pin.className = "pin"; pin.textContent = "Hôm nay";
+      ph.appendChild(pin);
+    }
+  });
+})();
+
+/* ---------------- reveal + đếm số ---------------- */
+const io = new IntersectionObserver(es => {
+  for(const e of es){
+    if(!e.isIntersecting) continue;
+    e.target.classList.add("in");
+    io.unobserve(e.target);
+    const num = e.target.querySelector(".n[data-to]");
+    if(num) countUp(num);
+  }
+}, {rootMargin:"0px 0px -8% 0px", threshold:.12});
+
+function countUp(el){
+  const to = +el.dataset.to, suf = el.dataset.suf || "";
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){ el.textContent = to + suf; return; }
+  const dur = 900, t0 = performance.now();
+  const step = t => {
+    const p = Math.min(1,(t-t0)/dur);
+    el.textContent = Math.round(to * (1 - Math.pow(1-p,3))) + suf;
+    if(p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
