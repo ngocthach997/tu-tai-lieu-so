@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hướng dẫn tích hợp 5 loại giấy tờ cần thiết trên VNeID</title>
+<title>Hướng dẫn người dân tích hợp 5 loại giấy tờ cần thiết trên VNeID</title>
 <meta name="description" content="Hướng dẫn người dân tích hợp 05 loại giấy tờ, thông tin cần thiết trên ứng dụng VNeID: giấy khai sinh, tài khoản thanh toán, tài khoản an sinh xã hội, số thuê bao di động, sổ sức khoẻ điện tử. Chạm vào từng loại để xem lợi ích và các bước làm.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Hướng dẫn tích hợp 5 loại giấy tờ cần thiết trên VNeID">
+<meta property="og:title" content="Hướng dẫn người dân tích hợp 5 loại giấy tờ cần thiết trên VNeID">
 <meta property="og:description" content="Giấy khai sinh, tài khoản thanh toán, tài khoản an sinh xã hội, số thuê bao di động, sổ sức khoẻ điện tử. Chạm vào từng loại để xem lợi ích và các bước làm. Cán bộ Công an không bao giờ hỏi mật khẩu hay mã OTP của bạn.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,7 +56,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .badge{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);background:var(--gold-soft);border:1px solid var(--gold);padding:6px 14px;border-radius:999px}
 .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:blip 1.8s ease-in-out infinite}
 @keyframes blip{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.7)}}
-h1{font-size:clamp(30px,8.2vw,48px);line-height:1.06;margin:18px auto 6px;font-weight:700;max-width:14ch;text-wrap:balance}
+h1{font-size:clamp(28px,7.4vw,44px);line-height:1.08;margin:18px auto 6px;font-weight:700;max-width:20ch;text-wrap:balance}
 h1 .q{color:var(--green);display:block}
 .tag{font-family:var(--sans);font-weight:600;font-size:clamp(15px,4vw,18px);color:var(--ink);margin:0 auto 20px;max-width:30ch}
 .when{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:8px 18px}
@@ -175,8 +175,14 @@ h2 + .sub{margin:0 0 20px;color:var(--muted);font-size:14.5px}
 /* ---------- nơi hỗ trợ ---------- */
 .places{display:grid;grid-template-columns:1fr;gap:10px}
 .place{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:15px 16px}
-.place b{display:block;font-size:15.5px;margin-bottom:3px;color:var(--green)}
+.place > b{display:block;font-size:15.5px;margin-bottom:3px;color:var(--green)}
+.place li b{display:inline;font-size:inherit;margin:0;color:var(--ink)}
 .place span{font-size:14px;color:var(--muted)}
+.place ul{margin:9px 0 0;padding-left:19px;font-size:14px;color:var(--ink)}
+.place li{margin-bottom:7px;line-height:1.45}
+.place li:last-child{margin-bottom:0}
+.place.cut{border-color:var(--gold)}
+.place.cut > b{color:var(--gold)}
 
 /* ---------- cảnh báo ---------- */
 .warn{background:var(--red-soft);border:1px solid var(--red);border-radius:14px;padding:22px 20px;text-align:center;position:relative;overflow:hidden}
@@ -214,7 +220,7 @@ footer p{margin:0 0 9px}
 
 <header class="hero wrap">
   <p class="unit">Công an tỉnh Gia Lai</p>
-  <h1>Hướng dẫn tích hợp<span class="q">5 loại giấy tờ cần thiết</span></h1>
+  <h1>Hướng dẫn người dân<span class="q">tích hợp 5 loại giấy tờ cần thiết</span></h1>
   <p class="tag">Trên ứng dụng định danh quốc gia VNeID</p>
 </header>
 
@@ -235,6 +241,44 @@ footer p{margin:0 0 9px}
 </section>
 
 <section class="wrap">
+  <h2 class="rv">Tích hợp đủ 5 loại được miễn, giảm phí gì?</h2>
+  <p class="sub rv">Áp dụng từ <b>15/8/2026</b> đến hết <b>28/02/2027</b>, cho người có tài khoản định danh điện tử <b>mức độ 2</b>, đã tích hợp đủ 05 loại và <b>nộp hồ sơ, khai và nộp phí bằng phương thức điện tử</b>.</p>
+
+  <div class="places">
+    <div class="place rv"><b>Được miễn hoàn toàn</b>
+      <ul>
+        <li>Lệ phí <b>cấp đổi, cấp lại thẻ căn cước</b></li>
+        <li>Lệ phí <b>đăng ký cư trú</b> — đăng ký thường trú, tạm trú, gia hạn tạm trú, tách hộ</li>
+        <li>Lệ phí <b>đổi, cấp lại giấy phép lái xe</b>, cả trong nước và quốc tế</li>
+        <li>Lệ phí <b>đổi chứng nhận đăng ký xe và biển số xe</b>; cấp đăng ký, biển số <b>tạm thời</b></li>
+        <li>Phí <b>cung cấp thông tin lý lịch tư pháp</b></li>
+        <li>Phí <b>khai thác, sử dụng thông tin trong cơ sở dữ liệu hộ tịch</b></li>
+        <li>Lệ phí <b>cấp hộ chiếu phổ thông trong nước</b>, giấy thông hành, thẻ ABTC</li>
+      </ul>
+    </div>
+
+    <div class="place cut rv"><b>Được giảm</b>
+      <ul>
+        <li><b>Nhà, đất</b> nhận chuyển nhượng: giảm <b>10%</b> lệ phí trước bạ</li>
+        <li><b>Ô tô</b> chở người từ 09 chỗ ngồi trở xuống: giảm <b>50%</b> lệ phí trước bạ</li>
+        <li><b>Xe mô tô</b>: giảm <b>100%</b> lệ phí trước bạ</li>
+        <li>Phí <b>đăng ký giao dịch bảo đảm</b>: giảm <b>50%</b></li>
+        <li>Phí <b>thẩm duyệt thiết kế phòng cháy, chữa cháy</b>: giảm <b>50%</b></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="warn rv" style="margin-top:14px;text-align:left">
+    <h3>Đọc kỹ 3 điều này</h3>
+    <p><b>Ô tô và xe mô tô chỉ được giảm khi nộp lệ phí trước bạ từ lần thứ 2 trở đi</b>, tức là sang tên xe đã qua sử dụng. Mua <b>xe mới</b> là nộp lần đầu, <b>không</b> được giảm.</p>
+    <p>Mỗi loại tài sản — nhà đất; ô tô; xe mô tô — chỉ được giảm <b>01 lần duy nhất trong 1 năm</b>, số tiền giảm <b>tối đa không quá 05 lần mức lương cơ sở</b>.</p>
+    <p>Với nhà đất và xe, <b>bên chuyển nhượng</b> còn phải tích hợp thêm <b>mã số thuế cá nhân</b> và thông tin <b>quyền sử dụng đất</b> hoặc <b>đăng ký xe</b>.</p>
+  </div>
+
+  <p class="cite rv"><b>Người cao tuổi, người khuyết tật, đồng bào dân tộc thiểu số</b> được áp dụng <b>mức ưu đãi cao nhất</b>. Căn cứ: Nghị quyết số 66.22/2026/NQ-CP ngày 09/7/2026 của Chính phủ; Thông tư số 117/2026/TT-BTC ngày 14/8/2026 của Bộ Tài chính.</p>
+</section>
+
+<section class="wrap">
   <div class="warn rv">
     <div class="mark" aria-hidden="true">!</div>
     <h3>Cảnh giác lừa đảo</h3>
@@ -247,10 +291,6 @@ footer p{margin:0 0 9px}
 </main>
 
 <footer class="wrap">
-  <p><b>Danh mục 05 loại giấy tờ, thông tin cơ bản:</b> Phụ lục I Nghị quyết số 66.22/2026/NQ-CP ngày 09/7/2026 của Chính phủ về phát triển công dân số, bản đăng Công báo số 430 ngày 23/7/2026.</p>
-  <p><b>Nguồn các bước thao tác:</b> tài khoản thanh toán và tài khoản an sinh xã hội — hướng dẫn ngày 11/8/2026 của Cục Cảnh sát quản lý hành chính về trật tự xã hội (C06 – Bộ Công an). Số thuê bao di động — Cổng Thông tin điện tử Chính phủ ngày 14/4/2026, theo Thông tư số 08/2026/TT-BKHCN ngày 31/3/2026 của Bộ Khoa học và Công nghệ. Sổ sức khoẻ điện tử — Cổng Thông tin điện tử Chính phủ, theo Quyết định 2733/QĐ-BYT của Bộ Y tế hướng dẫn thí điểm Sổ sức khoẻ điện tử trên VNeID. Giấy khai sinh — tài liệu “Hướng dẫn tích hợp Giấy khai sinh trên ứng dụng VNeID” của Phòng Cảnh sát quản lý hành chính về trật tự xã hội, Công an thành phố Cần Thơ.</p>
-  <p>Tên các mục trong ứng dụng có thể khác nhau giữa các phiên bản VNeID: hướng dẫn của C06 ghi “Tích hợp giấy tờ” → “Tạo mới yêu cầu”, tài liệu về giấy khai sinh ghi “Tích hợp thông tin”. Khi hướng dẫn trực tiếp cho người dân, lấy đúng tên mục đang hiển thị trên máy của họ.</p>
-  <p>Giao diện ứng dụng VNeID có thể thay đổi theo phiên bản. Khi trích dẫn trong văn bản chính thức, đối chiếu với văn bản gốc và hướng dẫn hiện hành.</p>
   <p><a href="index.html">← Tủ tài liệu số</a> · <a href="ly-lich-tu-phap.html">Hỏi đáp lý lịch tư pháp →</a></p>
 </footer>
 
