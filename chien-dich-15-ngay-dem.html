@@ -61,6 +61,26 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .hero{padding-top:30px;padding-bottom:10px;position:relative;text-align:center}
 .hero::before{content:"";position:absolute;inset:-70px 0 auto 0;height:380px;z-index:-1;
   background:radial-gradient(135% 60% at 50% 38%,var(--brand-soft),transparent 72%)}
+
+/* bảng hiệu tiêu đề */
+.banner{position:relative;overflow:hidden;border-radius:18px;padding:30px 20px 26px;
+  background:linear-gradient(165deg,#C01425 0%,#9A101C 58%,#7C0D17 100%);
+  box-shadow:0 20px 44px -26px rgba(140,15,25,.9)}
+.banner::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;
+  background:linear-gradient(90deg,#D9A531,#F7DC8A 50%,#D9A531)}
+.banner::after{content:"";position:absolute;left:-30%;right:-30%;bottom:-62%;height:230px;border-radius:50%;
+  background:radial-gradient(60% 60% at 50% 50%,rgba(255,255,255,.11),transparent 70%);pointer-events:none}
+.banner > *{position:relative;z-index:1}
+.banner .unit{color:rgba(255,255,255,.82);margin:0 0 15px;font-size:11px;letter-spacing:.19em;line-height:1.5}
+.banner .unit span{display:block;color:#F2CE6B;font-size:12.5px;font-weight:700;letter-spacing:.17em}
+.banner h1{font-family:var(--sans);font-weight:800;text-transform:uppercase;color:#fff;max-width:none;
+  font-size:clamp(23px,6.3vw,37px);line-height:1.24;letter-spacing:-.005em;margin:0;
+  text-shadow:0 2px 16px rgba(0,0,0,.28)}
+.banner h1 .q{color:#F7DC8A;display:block;margin-top:6px}
+.banner .bar{display:block;width:56px;height:3px;border-radius:2px;background:#F2CE6B;margin:16px auto 0}
+.banner .tag{color:rgba(255,255,255,.9);font-family:var(--sans);font-weight:500;font-size:14px;
+  margin:13px auto 0;max-width:34ch}
+.banner .tag b{color:#fff;font-weight:700}
 .unit{font-size:12.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--brand);margin:0 0 18px}
 .badge{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);background:var(--gold-soft);border:1px solid var(--gold);padding:6px 14px;border-radius:999px}
 .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:blip 1.8s ease-in-out infinite}
@@ -233,9 +253,12 @@ footer p{margin:0 0 9px}
 <body>
 
 <header class="hero wrap">
-  <p class="unit">Công an tỉnh Gia Lai</p>
-  <h1>Hướng dẫn người dân<span class="q">tích hợp 5 loại giấy tờ cần thiết</span></h1>
-  <p class="tag">Trên ứng dụng định danh quốc gia VNeID</p>
+  <div class="banner rv">
+    <p class="unit">Công an tỉnh Gia Lai<span>Phòng Hồ sơ nghiệp vụ</span></p>
+    <h1>Hướng dẫn người dân<span class="q">tích hợp 5 loại<br>giấy tờ cần thiết</span></h1>
+    <span class="bar" aria-hidden="true"></span>
+    <p class="tag">Trên ứng dụng định danh quốc gia <b>VNeID</b></p>
+  </div>
 </header>
 
 <main>
