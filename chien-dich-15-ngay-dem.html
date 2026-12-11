@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Chiến dịch 15 ngày, đêm – Tích hợp giấy tờ, tài khoản trên VNeID</title>
-<meta name="description" content="Từ 28/11 đến 12/12/2026, lực lượng Công an xã, phường cùng đoàn viên, thanh niên, hội viên phụ nữ hỗ trợ Nhân dân tích hợp giấy tờ, tài khoản thanh toán và liên kết tài khoản an sinh xã hội trên VNeID. Miễn phí, hỗ trợ tận nhà.">
+<title>Hướng dẫn tích hợp 5 loại giấy tờ cần thiết trên VNeID</title>
+<meta name="description" content="Hướng dẫn người dân tích hợp 05 loại giấy tờ, thông tin cần thiết trên ứng dụng VNeID: giấy khai sinh, tài khoản thanh toán, tài khoản an sinh xã hội, số thuê bao di động, sổ sức khoẻ điện tử. Chạm vào từng loại để xem lợi ích và các bước làm.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Chiến dịch “15 ngày, đêm” – Tích hợp giấy tờ, tài khoản trên VNeID">
-<meta property="og:description" content="28/11 – 12/12/2026. Công an xã, phường hỗ trợ Nhân dân tích hợp giấy tờ, tài khoản thanh toán, liên kết tài khoản an sinh xã hội trên VNeID. Cán bộ không bao giờ hỏi mật khẩu hay mã OTP của bạn.">
+<meta property="og:title" content="Hướng dẫn tích hợp 5 loại giấy tờ cần thiết trên VNeID">
+<meta property="og:description" content="Giấy khai sinh, tài khoản thanh toán, tài khoản an sinh xã hội, số thuê bao di động, sổ sức khoẻ điện tử. Chạm vào từng loại để xem lợi ích và các bước làm. Cán bộ Công an không bao giờ hỏi mật khẩu hay mã OTP của bạn.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif:wght@500;700&display=swap" rel="stylesheet">
@@ -56,7 +56,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .badge{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);background:var(--gold-soft);border:1px solid var(--gold);padding:6px 14px;border-radius:999px}
 .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:blip 1.8s ease-in-out infinite}
 @keyframes blip{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.7)}}
-h1{font-size:clamp(32px,9vw,50px);line-height:1.05;margin:18px 0 6px;font-weight:700}
+h1{font-size:clamp(30px,8.2vw,48px);line-height:1.06;margin:18px auto 6px;font-weight:700;max-width:14ch;text-wrap:balance}
 h1 .q{color:var(--green);display:block}
 .tag{font-family:var(--sans);font-weight:600;font-size:clamp(15px,4vw,18px);color:var(--ink);margin:0 auto 20px;max-width:30ch}
 .when{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:8px 18px}
@@ -214,59 +214,14 @@ footer p{margin:0 0 9px}
 
 <header class="hero wrap">
   <p class="unit">Công an tỉnh Gia Lai</p>
-  <span class="badge"><span class="dot"></span><span id="status">Đang triển khai</span></span>
-  <h1>Chiến dịch<span class="q">“15 ngày, đêm”</span></h1>
-  <p class="tag">Hỗ trợ Nhân dân tích hợp giấy tờ, tài khoản trên ứng dụng VNeID</p>
-  <p class="when">
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 9.5h17M8 3.5V6M16 3.5V6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-    <span><b>28/11</b> → <b>12/12/2026</b></span></p>
-
-  <div class="cd">
-    <div class="n" id="cdn">–</div>
-    <div class="l" id="cdl">ngày còn lại của Chiến dịch</div>
-  </div>
-
-  <div class="phases" aria-label="Tiến trình Chiến dịch">
-    <div class="ph" data-from="2026-11-28" data-to="2026-11-30"><b>03 ngày đầu</b><span>Rà soát, phân loại, ra quân</span></div>
-    <div class="ph" data-from="2026-12-01" data-to="2026-12-09"><b>09 ngày tiếp theo</b><span>Tuyên truyền, vận động, hỗ trợ trực tiếp</span></div>
-    <div class="ph" data-from="2026-12-10" data-to="2026-12-12"><b>03 ngày cuối</b><span>Xử lý trường hợp còn tồn</span></div>
-  </div>
+  <h1>Hướng dẫn tích hợp<span class="q">5 loại giấy tờ cần thiết</span></h1>
+  <p class="tag">Trên ứng dụng định danh quốc gia VNeID</p>
 </header>
-
-<nav class="tabs" aria-label="Chọn nội dung">
-  <div class="inner" role="tablist">
-    <button class="tab" role="tab" id="t-dan" aria-controls="p-dan" aria-selected="true">Dành cho Nhân dân</button>
-    <button class="tab" role="tab" id="t-luc" aria-controls="p-luc" aria-selected="false">Dành cho lực lượng</button>
-  </div>
-</nav>
 
 <main>
 
-<!-- ================= NHÂN DÂN ================= -->
-<div class="panel" id="p-dan" role="tabpanel" aria-labelledby="t-dan">
-
 <section class="wrap">
-  <h2 class="rv">Chiến dịch làm gì cho bạn?</h2>
-  <p class="sub rv">Miễn phí. Có cán bộ hướng dẫn trực tiếp.</p>
-  <div class="jobs">
-    <div class="job star rv">
-      <div class="ic" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 10h19" stroke="currentColor" stroke-width="1.8"/><path d="M6 14.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-      <div><h3>Tích hợp tài khoản thanh toán<span class="pin">trọng tâm</span></h3><p>Gắn tài khoản ngân hàng của bạn vào VNeID để thanh toán phí, lệ phí dịch vụ công ngay trên ứng dụng.</p></div>
-    </div>
-    <div class="job star rv">
-      <div class="ic" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7.5-4.6-7.5-10A4.5 4.5 0 0112 8.2 4.5 4.5 0 0119.5 11c0 5.4-7.5 10-7.5 10z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
-      <div><h3>Liên kết tài khoản an sinh xã hội<span class="pin">trọng tâm</span></h3><p>Nhận trợ cấp, tiền an sinh xã hội không dùng tiền mặt — đúng người, kịp thời, không qua trung gian.</p></div>
-    </div>
-    <div class="job rv">
-      <div class="ic" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M5 7h14M5 12h14M5 17h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-      <div><h3>Tích hợp giấy tờ, cập nhật thông tin</h3><p>Đưa các giấy tờ thường dùng lên VNeID và cập nhật thông tin cơ bản của bạn.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="wrap">
-  <h2 class="rv">5 loại giấy tờ cơ bản</h2>
-  <p class="sub rv">Chạm vào từng biểu tượng để xem <b>đó là gì</b> và <b>các bước làm trên VNeID</b>. Hai ô viền vàng là trọng tâm của Chiến dịch.</p>
+  <p class="sub rv">Chạm vào từng biểu tượng để xem <b>đó là gì</b> và <b>các bước làm trên VNeID</b>. Hai ô viền vàng <b>nên làm trước</b>.<br>Trước khi bắt đầu: <b>cập nhật VNeID lên bản mới nhất</b> và đăng nhập tài khoản định danh điện tử <b>mức độ 2</b>.</p>
 
   <div class="hub rv" id="hub">
     <svg class="spokes" id="spokes" aria-hidden="true"></svg>
@@ -280,17 +235,6 @@ footer p{margin:0 0 9px}
 </section>
 
 <section class="wrap">
-  <h2 class="rv">Ai được hỗ trợ, hỗ trợ ở đâu?</h2>
-  <div class="places">
-    <div class="place rv"><b>Ai</b><span>Công dân từ đủ 15 tuổi đã được cấp tài khoản định danh điện tử mức độ 2. Ưu tiên người cao tuổi, người bệnh, người khuyết tật, người ít có điều kiện tiếp cận công nghệ và bà con vùng sâu, vùng xa.</span></div>
-    <div class="place rv"><b>Ở đâu</b><span>Các điểm hỗ trợ đặt tại khu dân cư, nhà văn hóa, nhà sinh hoạt cộng đồng. Công an xã, phường thông báo cụ thể thời gian, địa điểm để bà con biết và tham gia.</span></div>
-    <div class="place rv"><b>Không đi được thì sao?</b><span>Lực lượng chủ động đến tận nhà hoặc địa điểm thuận lợi để hướng dẫn, hỗ trợ.</span></div>
-    <div class="place rv"><b>Ai hướng dẫn</b><span>Cán bộ, chiến sĩ Công an xã, phường cùng đoàn viên, thanh niên, hội viên phụ nữ; phối hợp nhân viên ngân hàng, Đoàn Thanh niên, Hội Liên hiệp Phụ nữ và Tổ công nghệ số cộng đồng.</span></div>
-    <div class="place rv"><b>Học sinh</b><span>Mô hình “Mỗi học sinh, một công dân số”: học sinh từ đủ 15 tuổi đã có định danh mức độ 2 và có điện thoại thông minh được hướng dẫn ngay tại trường.</span></div>
-  </div>
-</section>
-
-<section class="wrap">
   <div class="warn rv">
     <div class="mark" aria-hidden="true">!</div>
     <h3>Cảnh giác lừa đảo</h3>
@@ -300,71 +244,12 @@ footer p{margin:0 0 9px}
   </div>
 </section>
 
-<section class="wrap">
-  <div class="motto rv">
-    <p>“Nắm từng địa bàn – rà từng trường hợp – hỗ trợ từng người dân”</p>
-    <small>Triển khai đồng bộ trên địa bàn 135 xã, phường</small>
-  </div>
-</section>
-
-</div>
-
-<!-- ================= LỰC LƯỢNG ================= -->
-<div class="panel" id="p-luc" role="tabpanel" aria-labelledby="t-luc" hidden>
-
-<section class="wrap">
-  <h2 class="rv">Chỉ tiêu và lực lượng</h2>
-  <p class="sub rv">Theo Công văn 14375/CAT-PX03 ngày 27/11/2026 của Công an tỉnh.</p>
-  <div class="nums">
-    <div class="num rv"><div class="n" data-to="80" data-suf="%">0</div><div class="l">Tối thiểu công dân từ đủ 15 tuổi đã có định danh mức 2 thực hiện tích hợp, liên kết</div></div>
-    <div class="num rv"><div class="n" data-to="100" data-suf="%">0</div><div class="l">Rà soát, phân loại trường hợp chưa tích hợp, chưa liên kết</div></div>
-    <div class="num rv"><div class="n" data-to="133">0</div><div class="l">Đội Thanh niên xung kích Vì Nhân dân phục vụ</div></div>
-    <div class="num rv"><div class="n" data-to="94">0</div><div class="l">Hội, Chi hội Phụ nữ Công an các đơn vị, địa phương</div></div>
-    <div class="num rv"><div class="n" data-to="5">0</div><div class="l">Tổ công tác tăng cường, 50 đồng chí</div></div>
-    <div class="num rv"><div class="n" data-to="135">0</div><div class="l">Xã, phường triển khai đồng bộ</div></div>
-  </div>
-</section>
-
-<section class="wrap">
-  <h2 class="rv">05 địa phương trọng điểm</h2>
-  <p class="sub rv">Mỗi Tổ công tác 10 đồng chí thuộc lực lượng công nghệ số Công an tỉnh.</p>
-  <div class="places">
-    <div class="place rv"><b>Tổ công tác số 01</b><span>Hỗ trợ Công an phường Quy Nhơn Đông</span></div>
-    <div class="place rv"><b>Tổ công tác số 02</b><span>Hỗ trợ Công an phường Quy Nhơn Bắc</span></div>
-    <div class="place rv"><b>Tổ công tác số 03</b><span>Hỗ trợ Công an phường Quy Nhơn Tây</span></div>
-    <div class="place rv"><b>Tổ công tác số 04</b><span>Hỗ trợ Công an phường Quy Nhơn</span></div>
-    <div class="place rv"><b>Tổ công tác số 05</b><span>Hỗ trợ Công an xã Tuy Phước</span></div>
-  </div>
-</section>
-
-<section class="wrap">
-  <h2 class="rv">Việc phải làm</h2>
-  <ul class="todo">
-    <li class="rv"><span class="k"></span><span><b>Rà soát, phân loại 100%</b> công dân từ đủ 15 tuổi đã có định danh mức 2 nhưng chưa tích hợp tài khoản thanh toán, chưa liên kết tài khoản an sinh xã hội — rõ họ tên, địa chỉ, tình trạng và nguyên nhân.</span></li>
-    <li class="rv"><span class="k"></span><span>Phân loại cụ thể: chưa tiếp cận được, đã tuyên truyền nhưng chưa thực hiện, thường xuyên vắng mặt, người cao tuổi, người ốm đau, khuyết tật, vùng sâu vùng xa, khó khăn về thiết bị, thao tác, kỹ thuật. <b>Không để có tên trong danh sách nhưng không xác định được nguyên nhân.</b></span></li>
-    <li class="rv"><span class="k"></span><span>Xây dựng phương án đến <b>từng thôn, làng, tổ dân phố</b>; phân công cán bộ, đoàn viên, hội viên phụ trách từng địa bàn, gắn chỉ tiêu và tiến độ hằng ngày. <b>Không bố trí lực lượng dàn trải, hình thức.</b></span></li>
-    <li class="rv"><span class="k"></span><span>Tổ chức điểm hỗ trợ tại khu dân cư, nhà văn hóa, nhà sinh hoạt cộng đồng; <b>thông báo cụ thể thời gian, địa điểm</b> để Nhân dân biết, tham gia. Trường hợp không thể đến điểm hỗ trợ thì bố trí lực lượng đến tận nhà.</span></li>
-    <li class="rv"><span class="k"></span><span>Lồng ghép <b>“Ngày thứ Bảy tình nguyện”</b>, <b>“Ngày Chủ nhật cùng Công an xã, phường”</b>, lấy kết quả hỗ trợ Nhân dân làm nội dung trọng tâm.</span></li>
-    <li class="rv"><span class="k"></span><span>Chấp hành nghiêm Điều lệnh Công an nhân dân, giữ gìn lễ tiết, tác phong; bảo đảm an toàn thông tin, bảo vệ dữ liệu cá nhân. <b>Tuyệt đối không yêu cầu người dân cung cấp mật khẩu, mã OTP hoặc thông tin bảo mật tài khoản ngân hàng.</b></span></li>
-    <li class="rv"><span class="k"></span><span><b>Báo cáo:</b> cập nhật kết quả về Công an tỉnh qua Phòng PC06 <b>trước 15h00 hằng ngày</b>; báo cáo bằng văn bản định kỳ vào <b>thứ Ba hằng tuần</b>. Gửi Phòng PX03 (qua Ban Thanh niên) kết quả huy động lực lượng.</span></li>
-  </ul>
-</section>
-
-<section class="wrap">
-  <div class="motto rv">
-    <p>“Ba nhất: Kỷ luật nhất – Trung thành nhất – Gần dân nhất”</p>
-    <small>Gắn kết quả Chiến dịch với đánh giá công tác Đoàn, Hội năm 2026</small>
-  </div>
-</section>
-
-</div>
-
 </main>
 
 <footer class="wrap">
-  <p><b>Căn cứ:</b> Công văn 14375/CAT-PX03 ngày 27/11/2026 của Công an tỉnh Gia Lai về phát huy vai trò xung kích của đoàn viên, hội viên trong triển khai Chiến dịch “15 ngày, đêm” hỗ trợ Nhân dân tích hợp giấy tờ, tài khoản trên ứng dụng VNeID; Kế hoạch 422/KH-UBND ngày 26/10/2026 của UBND tỉnh; Công văn 9702/C06-TTDLDC ngày 30/10/2026 của Cục C06; Công văn 13329/CAT-PC06 ngày 05/11/2026 của Giám đốc Công an tỉnh.</p>
   <p><b>Danh mục 05 loại giấy tờ, thông tin cơ bản:</b> Phụ lục I Nghị quyết số 66.22/2026/NQ-CP ngày 09/7/2026 của Chính phủ về phát triển công dân số, bản đăng Công báo số 430 ngày 23/7/2026.</p>
-  <p><b>Nguồn các bước thao tác:</b> tài khoản thanh toán và tài khoản an sinh xã hội — hướng dẫn ngày 11/8/2026 của Cục Cảnh sát quản lý hành chính về trật tự xã hội (C06 – Bộ Công an). Số thuê bao di động — Cổng Thông tin điện tử Chính phủ ngày 14/4/2026, theo Thông tư số 08/2026/TT-BKHCN ngày 31/3/2026 của Bộ Khoa học và Công nghệ. Sổ sức khoẻ điện tử — Cổng Thông tin điện tử Chính phủ, theo Quyết định 2733/QĐ-BYT của Bộ Y tế hướng dẫn thí điểm Sổ sức khoẻ điện tử trên VNeID. <b>Riêng giấy khai sinh chưa có hướng dẫn từng bước chính thức</b>, phần trên là luồng thao tác chung của chức năng “Tích hợp giấy tờ”.</p>
+  <p><b>Nguồn các bước thao tác:</b> tài khoản thanh toán và tài khoản an sinh xã hội — hướng dẫn ngày 11/8/2026 của Cục Cảnh sát quản lý hành chính về trật tự xã hội (C06 – Bộ Công an). Số thuê bao di động — Cổng Thông tin điện tử Chính phủ ngày 14/4/2026, theo Thông tư số 08/2026/TT-BKHCN ngày 31/3/2026 của Bộ Khoa học và Công nghệ. Sổ sức khoẻ điện tử — Cổng Thông tin điện tử Chính phủ, theo Quyết định 2733/QĐ-BYT của Bộ Y tế hướng dẫn thí điểm Sổ sức khoẻ điện tử trên VNeID. Giấy khai sinh — tài liệu “Hướng dẫn tích hợp Giấy khai sinh trên ứng dụng VNeID” của Phòng Cảnh sát quản lý hành chính về trật tự xã hội, Công an thành phố Cần Thơ.</p>
+  <p>Tên các mục trong ứng dụng có thể khác nhau giữa các phiên bản VNeID: hướng dẫn của C06 ghi “Tích hợp giấy tờ” → “Tạo mới yêu cầu”, tài liệu về giấy khai sinh ghi “Tích hợp thông tin”. Khi hướng dẫn trực tiếp cho người dân, lấy đúng tên mục đang hiển thị trên máy của họ.</p>
   <p>Giao diện ứng dụng VNeID có thể thay đổi theo phiên bản. Khi trích dẫn trong văn bản chính thức, đối chiếu với văn bản gốc và hướng dẫn hiện hành.</p>
   <p><a href="index.html">← Tủ tài liệu số</a> · <a href="ly-lich-tu-phap.html">Hỏi đáp lý lịch tư pháp →</a></p>
 </footer>
@@ -389,68 +274,29 @@ const IC = {
   clock:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5.2l3.2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
 };
 
-const LOI = [
- {i:"bolt", gold:true, t:"Miễn lệ phí nhiều thủ tục thiết yếu",
-  b:["Phụ lục II miễn phí, lệ phí ở <b>10 nhóm</b> phí, lệ phí thiết yếu, có tần suất giao dịch cao.",
-     "Một số thủ tục có tên trong danh mục: <b>cấp đổi giấy phép lái xe</b> (3.000347), <b>cấp lại giấy phép lái xe</b> (3.000348), <b>đăng ký xe tạm thời</b> (1.013086), <b>đăng ký thường trú</b> (1.004222), <b>đăng ký, gia hạn tạm trú</b> (1.004194), <b>tách hộ</b> (1.010038), <b>đăng ký lại kết hôn</b> (1.004746), <b>đăng ký khai sinh cho người đã có hồ sơ, giấy tờ cá nhân</b> (1.004772).",
-     "Danh mục còn có lệ phí cấp thẻ căn cước, lệ phí cấp hộ chiếu, phí lý lịch tư pháp, lệ phí cấp thẻ ABTC và một số khoản khác."],
-  n:"Phụ lục II Nghị quyết 66.22/2026/NQ-CP."},
- {i:"car", gold:true, t:"Xe mô tô: giảm 100% lệ phí trước bạ",
-  b:["<b>Giảm 100%</b> mức thu lệ phí trước bạ đối với <b>xe mô tô nộp lệ phí trước bạ từ lần thứ 2 trở đi</b> — tức là trường hợp <b>sang tên xe đã qua sử dụng</b>.",
-     "<b>Đọc kỹ chỗ này:</b> mua <b>xe mô tô mới</b> là nộp lệ phí trước bạ <b>lần đầu</b>, <b>không</b> thuộc diện được giảm theo chính sách này.",
-     "Chỉ áp dụng <b>01 lần duy nhất trong 1 năm</b> cho mỗi loại tài sản, mức giảm <b>tối đa không quá 05 lần mức lương cơ sở</b> tại thời điểm kê khai lệ phí trước bạ."],
-  n:"Phụ lục III Nghị quyết 66.22/2026/NQ-CP; Thông tư 117/2026/TT-BTC ngày 14/8/2026 của Bộ Tài chính."},
- {i:"car", t:"Ô tô giảm 50%, nhà đất giảm 10%",
-  b:["<b>Ô tô chở người từ 09 chỗ ngồi trở xuống:</b> giảm 50% lệ phí trước bạ, cũng chỉ với trường hợp <b>nộp lệ phí trước bạ từ lần thứ 2 trở đi</b> (sang tên xe cũ). Xe mới nộp lần đầu <b>không</b> được giảm.",
-     "<b>Nhà, đất:</b> giảm 10% lệ phí trước bạ đối với nhà, đất <b>nhận chuyển nhượng</b> khi đăng ký quyền sở hữu, quyền sử dụng.",
-     "Mỗi loại tài sản chỉ áp dụng <b>01 lần duy nhất trong 1 năm</b>, mức giảm tối đa không quá <b>05 lần mức lương cơ sở</b>.",
-     "Điều kiện: khai và nộp hồ sơ lệ phí trước bạ <b>bằng phương thức điện tử</b>; bên chuyển nhượng phải tích hợp thêm <b>mã số thuế cá nhân</b> và thông tin <b>quyền sử dụng đất</b> (với nhà, đất) hoặc <b>đăng ký xe</b> (với xe)."],
-  n:"Phụ lục III Nghị quyết 66.22/2026/NQ-CP; Thông tư 117/2026/TT-BTC ngày 14/8/2026 của Bộ Tài chính."},
- {i:"shield", t:"Thẩm duyệt PCCC: giảm 50%",
-  b:["Phí thẩm định phê duyệt thiết kế phòng cháy và chữa cháy (1.009896): mức thu thông thường tối thiểu 500.000 đồng/dự án, tối đa 150.000.000 đồng/dự án.",
-     "<b>Giảm 50%</b> — tương đương tối thiểu 250.000 đồng/dự án, tối đa <b>75.000.000 đồng/dự án</b>.",
-     "Điều kiện: đăng ký thẩm duyệt <b>qua dịch vụ công trực tuyến</b>."],
-  n:"Phụ lục III Nghị quyết 66.22/2026/NQ-CP."},
- {i:"doc", t:"Giao dịch bảo đảm: giảm 50%",
-  b:["Phí đăng ký giao dịch bảo đảm giảm 50%: đăng ký lần đầu <b>80.000 → 40.000 đồng/hồ sơ</b>; đăng ký thay đổi <b>60.000 → 30.000</b>; thông báo xử lý tài sản <b>30.000 → 15.000</b>; xóa đăng ký <b>20.000 → 10.000</b>; cấp bản sao văn bản chứng nhận <b>25.000 → 12.500 đồng/trường hợp</b>."],
-  n:"Phụ lục III Nghị quyết 66.22/2026/NQ-CP."},
- {i:"heart", t:"Nhóm ưu tiên hưởng mức cao nhất",
-  b:["<b>Người cao tuổi, người khuyết tật, đồng bào dân tộc thiểu số</b> hoặc đối tượng khác được hưởng chính sách khuyến khích khác theo quy định của pháp luật thì <b>được áp dụng mức ưu đãi cao nhất</b>."],
-  n:"Khoản 2 Điều 5 Nghị quyết 66.22/2026/NQ-CP."},
- {i:"clock", t:"Hạn chót 28/02/2027",
-  b:["Nghị quyết có hiệu lực thi hành <b>từ ngày 15/8/2026 đến ngày 28/02/2027</b>.",
-     "Tích hợp sớm thì sớm được hưởng — và Chiến dịch này đang có cán bộ hướng dẫn trực tiếp, miễn phí."],
-  n:"Điều 10 Nghị quyết 66.22/2026/NQ-CP."},
- {i:"id", t:"Mức ưu đãi hiện trên ứng dụng",
-  b:["Mức độ được hưởng chính sách <b>hiển thị trên ứng dụng định danh quốc gia</b> gắn với tài khoản định danh điện tử của bạn.",
-     "Hệ thống chia sẻ thông tin này cho <b>Cổng Dịch vụ công Quốc gia</b> và các hệ thống giải quyết thủ tục hành chính <b>theo yêu cầu của chính bạn</b>, để làm căn cứ áp dụng ưu đãi."],
-  n:"Khoản 3 Điều 5 Nghị quyết 66.22/2026/NQ-CP."},
- {i:"globe", t:"Không bị ép lên môi trường số",
-  b:["Việc áp dụng các chính sách khuyến khích <b>không làm hạn chế quyền, lợi ích hợp pháp của công dân</b> trong việc lựa chọn phương thức tiếp cận, thực hiện thủ tục hành chính, dịch vụ công theo quy định của pháp luật."],
-  n:"Khoản 4 Điều 5 Nghị quyết 66.22/2026/NQ-CP."}
-];
-
 const GIAY = [
  {i:"doc", s:"Giấy<br>khai sinh", t:"Giấy khai sinh",
-  b:["Đi làm thủ tục <b>không phải mang theo, không phải photo công chứng</b> giấy khai sinh nữa — cơ quan nhà nước không được đòi bản giấy khi dữ liệu đã có trên VNeID.",
-     "Khỏi lo <b>mất, rách, thất lạc</b> bản gốc. Làm thủ tục cho con nhỏ cũng vậy, nếu con đã có tài khoản định danh."],
-  st:[["Mở mục tích hợp","Đăng nhập VNeID (tài khoản <b>mức 2</b>). Tại trang chủ nhấn <b>“Ví giấy tờ”</b> → <b>“Tích hợp giấy tờ”</b> → <b>“Tạo mới yêu cầu”</b>, rồi xác thực bằng <b>passcode</b> hoặc vân tay, khuôn mặt."],
-      ["Chọn loại thông tin","Trong danh sách <b>“Chọn loại thông tin”</b>, chọn mục tương ứng với <b>giấy khai sinh</b>. Điền <b>đúng y như trên bản giấy</b> — sai một chữ là hệ thống đối chiếu không khớp."],
-      ["Gửi yêu cầu","Tích ô xác nhận thông tin là đúng, nhấn <b>“Gửi yêu cầu”</b>. Duyệt xong, giấy khai sinh hiện trong <b>Ví giấy tờ</b>."],
-      ["Hoặc chỉ cần xác nhận","Nếu VNeID đã báo <b>“Xác nhận tích hợp thông tin”</b>, bạn chỉ cần mở thông báo, kiểm tra rồi chọn <b>“Thông tin chính xác, tích hợp Ví giấy tờ”</b> — không phải nhập lại gì cả."],
-      ["Không thấy mục này?","Tên mục có thể khác tùy phiên bản ứng dụng. Ra <b>điểm hỗ trợ của Chiến dịch</b> hoặc <b>Công an xã, phường</b>, cán bộ làm giúp tại chỗ, miễn phí."]]},
+  b:["Xuất trình giấy khai sinh điện tử <b>mọi lúc, mọi nơi</b>, thay cho bản giấy khi làm thủ tục hành chính.",
+     "Khỏi mang theo, khỏi photo công chứng, <b>rút ngắn thời gian làm thủ tục</b>.",
+     "Bảo mật thông tin, khỏi lo <b>mất, rách, thất lạc</b> bản gốc."],
+  st:[["Đăng nhập VNeID","Nhập <b>passcode</b> hoặc <b>vân tay / Face ID</b>. Cần tài khoản định danh điện tử <b>mức độ 2</b>."],
+      ["Vào “Ví giấy tờ”","Tại màn hình chính, chọn <b>“Ví giấy tờ”</b>."],
+      ["Mở mục tích hợp","Trong Ví giấy tờ, nhấn <b>“Tích hợp thông tin”</b>. Một số phiên bản ghi là <b>“Tích hợp giấy tờ”</b> → <b>“Tạo mới yêu cầu”</b> — cùng một chức năng."],
+      ["Chọn “Giấy khai sinh”","Trong danh sách loại thông tin, chọn <b>“Giấy khai sinh”</b>."],
+      ["Xác nhận và chia sẻ","<b>Không phải nhập tay, không phải chụp ảnh giấy</b> — hệ thống lấy sẵn từ dữ liệu hộ tịch điện tử. Bạn chỉ kiểm tra thông tin, tích ô đồng ý rồi nhấn <b>“Đồng ý chia sẻ”</b>. Màn hình báo <b>tích hợp thành công</b> là xong."],
+      ["Chưa thấy giấy khai sinh?","Giấy khai sinh <b>chỉ hiển thị khi dữ liệu đã được số hóa và đồng bộ</b> trong Cơ sở dữ liệu hộ tịch điện tử. Chưa thấy thì liên hệ <b>Công an cấp xã, phường</b> hoặc <b>Phòng Tư pháp</b> để kiểm tra, cập nhật dữ liệu — hoặc ra điểm hỗ trợ của Công an xã, phường."]]},
 
  {i:"wallet", gold:true, s:"Tài khoản<br>thanh toán", t:"Thông tin Thẻ ngân hàng / Tài khoản thanh toán / Ví điện tử / Tài khoản Tiền di động",
   ht:"Tài khoản thanh toán / thẻ / ví điện tử",
-  b:["<b>Trọng tâm của Chiến dịch.</b> Đây là bước <b>bắt buộc phải làm trước</b> thì mới dùng được tài khoản an sinh xã hội để nhận trợ cấp.",
+  b:["<b>Nên làm đầu tiên.</b> Đây là bước <b>bắt buộc phải làm trước</b> thì mới dùng được tài khoản an sinh xã hội để nhận trợ cấp.",
      "Tích <b>thẻ ngân hàng, tài khoản thanh toán, ví điện tử hoặc tài khoản tiền di động</b> đều được — không nhất thiết phải là tài khoản ngân hàng.",
-     "<b>Chưa có tài khoản nào?</b> Tại điểm hỗ trợ có nhân viên ngân hàng mở ngay tại chỗ cho người đủ điều kiện."],
+     "<b>Chưa có tài khoản nào?</b> Mang căn cước ra ngân hàng mở tài khoản, hoặc hỏi <b>Công an xã, phường</b> về điểm hỗ trợ có nhân viên ngân hàng mở ngay tại chỗ."],
   st:[["Mở màn hình chức năng","Đăng nhập VNeID. Tại trang chủ tài khoản định danh điện tử mức 2, nhấn <b>“Ví giấy tờ”</b> → <b>“Tích hợp giấy tờ”</b> → <b>“Tạo mới yêu cầu”</b> → chọn loại thông tin <b>“Thông tin tài khoản”</b>."],
       ["Nhập thông tin","Chọn <b>Nhà cung cấp</b>; nhập <b>số tài khoản / thẻ / ví</b>; tích vào ô <b>“Tôi xác nhận các thông tin ở trên là đúng”</b>."],
       ["Gửi yêu cầu","Nhấn <b>“Gửi yêu cầu”</b>. Hệ thống gửi thông tin đi tra cứu; tra cứu thành công sẽ hiển thị kết quả phê duyệt trên ứng dụng VNeID."]]},
 
  {i:"heart", gold:true, s:"Tài khoản<br>an sinh", t:"Thông tin Tài khoản an sinh xã hội",
-  b:["<b>Trọng tâm của Chiến dịch.</b> Tiền trợ cấp, tiền chính sách <b>về thẳng tài khoản</b> — không phải đi lĩnh tiền mặt, không phải xếp hàng, không lo nhận nhầm hay rơi mất.",
+  b:["Tiền trợ cấp, tiền chính sách <b>về thẳng tài khoản</b> — không phải đi lĩnh tiền mặt, không phải xếp hàng, không lo nhận nhầm hay rơi mất.",
      "Muốn đổi sang tài khoản khác lúc nào cũng được, chọn tài khoản khác rồi làm lại thao tác liên kết.",
      "<b>Phải làm bước “tài khoản thanh toán” trước</b> thì ở đây mới có tài khoản để chọn."],
   st:[["Chọn tài khoản liên kết","<b>Cách 1:</b> tại màn hình <b>“Tài khoản thanh toán”</b>, nhấn <b>“Chọn làm tài khoản hưởng an sinh xã hội”</b>.<br><b>Cách 2:</b> nhấn nút tùy chỉnh thông tin → <b>“Liên kết tài khoản hưởng an sinh xã hội”</b>."],
@@ -540,7 +386,7 @@ function pick(i){
   picked = i;
   coreT.innerHTML = d.s;
   core.classList.toggle("sm", d.s.replace(/<br>/g," ").length > 13);
-  coreS.textContent = d.gold ? "Trọng tâm Chiến dịch" : "Tích hợp trên VNeID";
+  coreS.textContent = d.gold ? "Nên làm trước" : "Tích hợp trên VNeID";
   let h = '<div class="detail'+(d.gold ? " key" : "")+'"><h3>'+(d.ht || d.t)+'</h3>'
         + '<div class="sec-h">Tích hợp rồi thì được gì?</div>'
         + d.b.map(p => "<p>"+p+"</p>").join("");
@@ -558,55 +404,6 @@ function pick(i){
     }));
   }
 }
-
-/* ---------------- tabs ---------------- */
-const tabs = [["t-dan","p-dan"],["t-luc","p-luc"]];
-for(const [tid,pid] of tabs){
-  document.getElementById(tid).onclick = () => {
-    for(const [t,p] of tabs){
-      const on = t === tid;
-      document.getElementById(t).setAttribute("aria-selected", String(on));
-      document.getElementById(p).hidden = !on;
-    }
-    document.getElementById(pid).querySelectorAll(".rv").forEach(el => io.observe(el));
-    window.scrollTo({top: document.querySelector(".tabs").offsetTop - 4, behavior:"smooth"});
-  };
-}
-
-/* ---------------- đếm ngược + tiến trình ---------------- */
-const START = new Date("2026-11-28T00:00:00+07:00");
-const END   = new Date("2026-12-12T23:59:59+07:00");
-function today(){
-  // ngày hiện tại theo giờ Việt Nam
-  const now = new Date();
-  return new Date(now.toLocaleString("en-US", {timeZone:"Asia/Ho_Chi_Minh"}));
-}
-(function tick(){
-  const t = today();
-  const n = document.getElementById("cdn"), l = document.getElementById("cdl"), st = document.getElementById("status");
-  if(t < START){
-    const d = Math.ceil((START - t)/86400000);
-    n.textContent = d; l.textContent = "ngày nữa Chiến dịch bắt đầu"; st.textContent = "Sắp bắt đầu";
-  } else if(t > END){
-    n.textContent = "✓"; l.textContent = "Chiến dịch đã kết thúc ngày 12/12/2026"; st.textContent = "Đã kết thúc";
-  } else {
-    const d = Math.ceil((END - t)/86400000);
-    n.textContent = d;
-    l.textContent = d <= 3 ? "ngày cuối — tập trung xử lý trường hợp còn tồn" : "ngày còn lại của Chiến dịch";
-    st.textContent = "Đang triển khai";
-  }
-  document.querySelectorAll(".ph").forEach(ph => {
-    const from = new Date(ph.dataset.from + "T00:00:00+07:00");
-    const to   = new Date(ph.dataset.to + "T23:59:59+07:00");
-    if(t > to) ph.classList.add("done");
-    else if(t >= from){
-      ph.classList.add("now");
-      const pin = document.createElement("span");
-      pin.className = "pin"; pin.textContent = "Hôm nay";
-      ph.appendChild(pin);
-    }
-  });
-})();
 
 /* ---------------- reveal + đếm số ---------------- */
 const io = new IntersectionObserver(es => {
